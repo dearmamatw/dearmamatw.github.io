@@ -3,157 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>媽媽，你睡了嗎？｜Dear Mama</title>
-<meta name="description" content="兩位婦產科醫師陪你準備成為父母。從考慮成為父母、懷孕、生產，到重新找回自己，每一站都有人陪你。">
-<meta property="og:title" content="媽媽，你睡了嗎？｜Dear Mama">
-<meta property="og:description" content="成為父母，我們一起準備。你現在在哪一站？">
+<title>Dear Mama｜媽媽，你睡了嗎？× Dear Journey｜成為父母旅舍</title>
+<meta name="description" content="兩個婦產科媽媽的深夜陪伴。從一個人，到一家人，成為父母的旅程，我們陪你一起準備。">
+<meta property="og:title" content="Dear Mama｜媽媽，你睡了嗎？">
+<meta property="og:description" content="從一個人，到一家人。此刻，你走到了哪裡？">
 <meta property="og:image" content="https://dearmama.tw/assets/doctors-whitecoat.webp">
+<link rel="alternate" hreflang="zh-Hant" href="https://dearmama.tw/">
+<link rel="alternate" hreflang="en" href="https://dearmama.tw/en/">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #efb64e;
-    --panel: #fdf6ef;
-    --ink: #1a2547;
-    --ink-soft: rgba(26, 37, 71, .78);
-    --gold-text: #8a5a00;
-    --hairline: rgba(26, 37, 71, .18);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-    line-height: 1.75; -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--ink); }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  section { scroll-margin-top: 16px; }
-
-  /* 頂部 */
-  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 24px 0 8px; }
-  .logo img { width: clamp(170px, 20vw, 240px); height: auto; }
-  .nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 500; font-size: .98rem; }
-  .nav a { text-decoration: none; padding: 8px 0; }
-  .nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
-
-  /* 主視覺 */
-  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 36px; padding: 36px 0 64px; }
-  .hero-text { flex: 1 1 420px; min-width: 0; }
-  .eyebrow { margin: 0 0 14px; font-size: .9rem; font-weight: 700; letter-spacing: .12em; }
-  .hero h1 { margin: 0 0 18px; font-weight: 900; font-size: clamp(2.2rem, 5.4vw, 3.6rem); line-height: 1.25; letter-spacing: .02em; }
-  .hero p.lead { margin: 0 0 26px; font-size: 1.15rem; max-width: 30em; }
-  .hero-photo { flex: 1 1 380px; min-width: 0; background: var(--panel); border-radius: 28px; padding: 28px 24px 0; overflow: hidden; }
-  .hero-photo img { width: 100%; max-width: 480px; margin: 0 auto; }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 1rem; }
-  .btn-dark { background: var(--ink); color: var(--panel); }
-  .btn-dark:hover { background: #2b3a66; }
-  .btn-line { border: 1.5px solid var(--ink); color: var(--ink); }
-  .btn-line:hover { background: rgba(26, 37, 71, .08); }
-  .btn-gold { background: var(--bg); color: var(--ink); }
-
-  /* 區塊共用 */
-  .band-dark { background: var(--ink); color: var(--panel); }
-  .band-light { background: var(--panel); }
-  .block { padding-top: 72px; padding-bottom: 72px; }
-  .kicker { margin: 0 0 8px; font-size: .85rem; font-weight: 700; letter-spacing: .14em; }
-  .band-dark .kicker { color: var(--bg); }
-  .band-light .kicker { color: var(--gold-text); }
-  h2 { margin: 0 0 12px; font-weight: 900; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.35; }
-  .intro { margin: 0 0 32px; max-width: 40em; }
-
-  /* 七站 */
-  .stations { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-  .station { background: var(--panel); color: var(--ink); border-radius: 18px; padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 8px; }
-  .station .no { font-size: .85rem; font-weight: 700; color: var(--gold-text); }
-  .station h3 { margin: 0; font-size: 1.22rem; }
-  .station p { margin: 0; font-size: .98rem; }
-  .station ul { list-style: none; margin: 6px 0 0; padding: 10px 0 0; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 4px; }
-  .station li a { display: flex; gap: 8px; align-items: baseline; font-size: .95rem; font-weight: 500; text-decoration: none; padding: 4px 0; }
-  .station li a:hover { text-decoration: underline; }
-  .station .soon { font-size: .9rem; color: var(--ink-soft); }
-  .station.unsure { background: transparent; color: var(--panel); border: 1.5px dashed var(--bg); justify-content: center; }
-  .station.unsure a { color: var(--bg); font-weight: 700; }
-
-  /* 需求 */
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--ink); font-size: .98rem; }
-
-  /* 媒體 */
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-  .card { background: #fff; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
-  .card h3 { margin: 0; font-size: 1.18rem; }
-  .card p { margin: 0; font-size: .98rem; flex: 1; }
-  .card a { font-weight: 700; }
-
-  /* 深夜來信 */
-  .letter { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
-  .letter-text { flex: 1 1 340px; min-width: 0; }
-  .letter-text p { margin: 0 0 12px; font-size: 1.08rem; }
-  .letter form { flex: 1 1 440px; min-width: 0; background: var(--panel); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
-  .field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: .98rem; }
-  .field input, .field select { min-height: 48px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 12px; font: inherit; font-weight: 400; background: #fff; color: var(--ink); }
-  fieldset { margin: 0; padding: 0; border: 0; }
-  legend { font-weight: 700; font-size: .98rem; padding-bottom: 6px; }
-  .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; font-size: .98rem; }
-  .checks label, .consent { display: flex; gap: 8px; align-items: flex-start; min-height: 32px; }
-  .checks input, .consent input { margin-top: 7px; width: 18px; height: 18px; flex-shrink: 0; }
-  .consent { font-size: .9rem; line-height: 1.6; }
-  .letter button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
-  .letter button[disabled] { opacity: .55; cursor: not-allowed; }
-  .note { margin: 0; font-size: .88rem; color: var(--ink-soft); }
-
-  /* 旅程、主持人、合作 */
-  .split { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between; }
-  .split > div { flex: 1 1 520px; min-width: 0; }
-  .split p { margin: 0; }
-  .hosts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-  .host { background: var(--panel); border-radius: 18px; padding: 24px; }
-  .host h3 { margin: 0 0 4px; font-size: 1.3rem; }
-  .host .role { margin: 0 0 8px; font-weight: 700; font-size: .95rem; }
-  .host p { margin: 0; }
-
-  footer { padding: 40px 0 56px; display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; font-size: .95rem; }
-  footer .motto { font-weight: 900; font-size: 1.15rem; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  footer nav a { padding: 6px 0; }
-
-  @media (max-width: 560px) {
-    .block { padding-top: 56px; padding-bottom: 56px; }
-    .hero { padding-top: 20px; }
-    .checks { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#journey">跳到主要內容</a>
 
+<!-- 1. 頂部選單 -->
 <div class="wrap">
   <header class="topbar">
-    <a class="logo" href="/" aria-label="媽媽，你睡了嗎 Dear mama 首頁"><img src="/assets/logo.webp" alt="媽媽，你睡了嗎 Dear mama" width="695" height="190"></a>
+    <a class="logo" href="/" aria-label="Dear Mama 媽媽，你睡了嗎 首頁"><img src="/assets/logo.webp" alt="媽媽，你睡了嗎 Dear mama" width="695" height="190"></a>
     <nav class="nav" aria-label="主選單">
-      <a href="#stations">你在哪一站</a>
+      <a href="#journey">探索旅程</a>
+      <a href="#resources">探索資源</a>
       <a href="#listen">Podcast</a>
-      <a href="#journey">Parenthood Journey</a>
-      <a href="#hosts">關於我們</a>
-      <a href="#work">講座合作</a>
-      <a href="en/" lang="en" hreflang="en">EN</a>
+      <a href="#dear-journey">成為父母旅舍</a>
+      <a href="#about">關於我們</a>
+      <a href="#work">合作邀約</a>
+      <a href="/en/" lang="en" hreflang="en" data-lang-switch>EN</a>
     </nav>
   </header>
 
+  <!-- 2. 主視覺 -->
   <section class="hero" id="top">
     <div class="hero-text">
-      <p class="eyebrow">婦產科醫師陪你準備成為父母</p>
-      <h1>成為父母，<br>我們一起準備。</h1>
-      <p class="lead">從一個人，到一家人。從考慮成為父母、懷孕、生產，到重新找回自己，每一站都有人陪你。</p>
+      <p class="eyebrow">兩個婦產科媽媽的深夜陪伴</p>
+      <h1>從一個人，<br>到一家人。</h1>
+      <p class="lead">成為父母，是一段認識自己、理解彼此，也重新探索人生的旅程。</p>
+      <p class="lead">我們陪你一起準備，一起發現更多可能。</p>
       <div class="btns">
-        <a class="btn btn-dark" href="#stations">你現在在哪一站？</a>
-        <a class="btn btn-line" href="https://portaly.cc/dearmama.tw" target="_blank" rel="noopener noreferrer">收聽 Podcast</a>
+        <a class="btn btn-dark" href="#journey">探索我的旅程</a>
+        <a class="btn btn-line" href="#listen">收聽我們的節目</a>
       </div>
     </div>
     <div class="hero-photo">
@@ -162,203 +53,304 @@
   </section>
 </div>
 
-<section class="band-dark" id="stations">
+<!-- 3. 生命旅程 -->
+<section class="band-dark" id="journey">
   <div class="wrap block">
-    <p class="kicker">YOUR JOURNEY. YOUR PACE.</p>
-    <h2>你現在在哪一站？</h2>
-    <p class="intro">選一站，看看這一站我們整理了什麼。站可以隨時換，也可以同時在好幾站。</p>
+    <p class="kicker">你的旅程，你的步調。</p>
+    <h2>此刻，你走到了哪裡？</h2>
+    <div class="intro"><p>每個人的旅程都有不同的風景與步調。從你現在所處的階段開始，也可以提前探索下一站。</p></div>
     <div class="stations">
       <article class="station">
-        <span class="no">第 1 站</span>
-        <h3>正在考慮成為父母</h3>
-        <p>想要孩子，也想要自己。先把心裡的問題攤開來。</p>
+        <h3>考慮成為父母</h3>
+        <p>在做出選擇之前，多認識自己，也多了解彼此。</p>
         <ul><li><a href="https://dearmamatw.github.io/To-have-child-or-not-to-have-child/" target="_blank" rel="noopener noreferrer">生與不生的大哉問 <span aria-hidden="true">→</span></a></li></ul>
       </article>
       <article class="station">
-        <span class="no">第 2 站</span>
-        <h3>備孕與生育探索</h3>
-        <p>身體準備好了嗎？從檢查到等待，不用一個人猜。</p>
-        <ul><li class="soon">內容整理中，訂閱深夜來信，上線時通知你。</li></ul>
+        <h3>備孕階段</h3>
+        <p>從身體、心理、關係到生活，我們可以先做哪些準備？</p>
+        <ul><li class="soon">這一站的內容正在準備中，歡迎<a href="#letter" data-prefill-stage="preparing">訂閱深夜來信</a>。</li></ul>
       </article>
       <article class="station">
-        <span class="no">第 3 站</span>
-        <h3>懷孕中</h3>
-        <p>第一、第二、第三孕期，每一個「這樣正常嗎？」都值得被回答。</p>
+        <h3>懷孕階段</h3>
+        <p>認識新生命的成長，也理解彼此正在經歷的改變。</p>
         <ul>
           <li><a href="https://dearmamatw.github.io/Postpartum-plan/" target="_blank" rel="noopener noreferrer">產前就要先準備好的產後避難計劃 <span aria-hidden="true">→</span></a></li>
           <li><a href="https://dearmamatw.github.io/Perinatal-intimacy-survey/" target="_blank" rel="noopener noreferrer">孕期親密關係田野大調查 <span aria-hidden="true">→</span></a></li>
         </ul>
       </article>
       <article class="station">
-        <span class="no">第 4 站</span>
-        <h3>第四孕期（產後三個月）</h3>
-        <p>身體在修復，心也需要有人接住。</p>
+        <h3>產後一年</h3>
+        <p>迎接新的家庭生活，學習照顧寶寶、自己與彼此。</p>
         <ul><li><a href="https://dearmamatw.github.io/Postpartum-plan/" target="_blank" rel="noopener noreferrer">產後避難計劃 <span aria-hidden="true">→</span></a></li></ul>
       </article>
       <article class="station">
-        <span class="no">第 5 站</span>
-        <h3>育兒中的父母</h3>
-        <p>孩子在長大，你也在長大。分工、溝通，還有喘息。</p>
+        <h3>育兒中</h3>
+        <p>孩子在學習長大的同時，我們也在學習成為父母。</p>
         <ul><li><a href="https://dearmamatw.github.io/Happy_father_day/" target="_blank" rel="noopener noreferrer">媽媽們準備給爸爸的父親節彩蛋 <span aria-hidden="true">→</span></a></li></ul>
       </article>
       <article class="station">
-        <span class="no">第 6 站</span>
-        <h3>重新探索自己</h3>
-        <p>你是媽媽，也還是你自己。</p>
-        <ul><li class="soon">內容整理中，訂閱深夜來信，上線時通知你。</li></ul>
+        <h3>探索自己</h3>
+        <p>成為父母，是人生的新篇章，卻不是其他篇章的結束。</p>
+        <ul><li class="soon">這一站的內容正在準備中，歡迎<a href="#letter" data-prefill-stage="self">訂閱深夜來信</a>。</li></ul>
       </article>
       <article class="station">
-        <span class="no">第 7 站</span>
         <h3>成為陪伴者</h3>
-        <p>走過這段路，想接住下一位媽媽。</p>
-        <ul><li><a href="https://portaly.cc/dearmama.tw/support" target="_blank" rel="noopener noreferrer">成為村民，一起把村子蓋起來 <span aria-hidden="true">→</span></a></li></ul>
+        <p>讓自己曾經走過的路，成為他人的支持與力量。</p>
+        <ul><li><a href="https://portaly.cc/dearmama.tw/support" target="_blank" rel="noopener noreferrer">成為村民，和我們一起打造支持彼此的村莊。 <span aria-hidden="true">→</span></a></li></ul>
       </article>
-      <div class="station unsure">
-        <h3>不確定在哪一站？</h3>
-        <p>訂閱深夜來信，告訴我們你的狀況，我們幫你找路。</p>
-        <a href="#letter">前往訂閱 <span aria-hidden="true">→</span></a>
-      </div>
+      <article class="station unsure">
+        <h3>還不知道自己在哪一站？</h3>
+        <p>沒關係，旅程不一定要有既定的路線。從你現在關心的事情開始，也歡迎和我們分享你的需求。</p>
+        <a href="#letter" data-prefill-stage="unsure">訂閱深夜來信 <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    <p class="stations-note">每一站都可以同時存在，不必按照順序。探索自己和成為陪伴者，在任何階段都適用。</p>
+  </div>
+</section>
+
+<!-- 4. 需求分類 -->
+<section class="wrap block" id="resources" aria-labelledby="needs-title">
+  <h2 id="needs-title">此刻，你需要什麼？</h2>
+  <div class="intro"><p>從你現在最關心的事情開始吧！</p></div>
+  <div class="needs" role="group" aria-label="依需求篩選資源">
+    <button type="button" class="need" data-need="body" aria-pressed="false">身體健康</button>
+    <button type="button" class="need" data-need="emotion" aria-pressed="false">情緒與壓力</button>
+    <button type="button" class="need" data-need="sleep" aria-pressed="false">睡眠與休息</button>
+    <button type="button" class="need" data-need="partner" aria-pressed="false">伴侶關係</button>
+    <button type="button" class="need" data-need="family" aria-pressed="false">家庭關係</button>
+    <button type="button" class="need" data-need="parenting" aria-pressed="false">育兒與照顧</button>
+    <button type="button" class="need" data-need="career" aria-pressed="false">工作與職涯</button>
+    <button type="button" class="need" data-need="finance" aria-pressed="false">家庭財務</button>
+    <button type="button" class="need" data-need="growth" aria-pressed="false">自我成長</button>
+  </div>
+  <div class="resources" data-label-all="目前的所有資源" data-label-filtered="「{need}」相關資源：{n} 則">
+    <p class="res-status" id="res-status" aria-live="polite">目前的所有資源</p>
+    <!-- 資源標籤：data-needs 用需求代碼，新增資源時一起標上 -->
+    <ul class="res-list">
+      <li data-needs="partner growth"><a href="https://dearmamatw.github.io/To-have-child-or-not-to-have-child/" target="_blank" rel="noopener noreferrer">生與不生的大哉問<small>考慮成為父母</small></a></li>
+      <li data-needs="family parenting emotion sleep"><a href="https://dearmamatw.github.io/Postpartum-plan/" target="_blank" rel="noopener noreferrer">產前就要先準備好的產後避難計劃<small>懷孕階段・產後一年</small></a></li>
+      <li data-needs="partner body"><a href="https://dearmamatw.github.io/Perinatal-intimacy-survey/" target="_blank" rel="noopener noreferrer">孕期親密關係田野大調查<small>懷孕階段</small></a></li>
+      <li data-needs="partner family"><a href="https://dearmamatw.github.io/Happy_father_day/" target="_blank" rel="noopener noreferrer">媽媽們準備給爸爸的父親節彩蛋<small>育兒中</small></a></li>
+    </ul>
+    <div class="res-empty" id="res-empty" hidden>
+      <p>這個主題的內容正在準備中。</p>
+      <p>告訴我們你關心這件事，新內容上線時會寄給你：<a href="#letter">訂閱深夜來信</a></p>
     </div>
   </div>
 </section>
 
-<section class="wrap block" aria-labelledby="needs-title">
-  <h2 id="needs-title">或者，從你最需要的開始</h2>
-  <p class="intro">我們接下來的內容和活動，會圍繞這七件事。</p>
-  <div class="chips">
-    <span class="chip">女性健康與孕產知識</span>
-    <span class="chip">情緒與心理支持</span>
-    <span class="chip">睡眠與喘息</span>
-    <span class="chip">伴侶溝通與親密關係</span>
-    <span class="chip">家庭分工與照顧資源</span>
-    <span class="chip">職涯與重返職場</span>
-    <span class="chip">自我成長與人生自主</span>
-  </div>
-</section>
-
+<!-- 5. 媒體內容 -->
 <section class="band-light" id="listen">
   <div class="wrap block">
-    <p class="kicker">DEAR MAMA 媒體</p>
-    <h2>深夜睡不著的時候，聽聽別的媽媽</h2>
-    <p class="intro">每一則內容，都從一位真實的媽媽開始。</p>
+    <p class="kicker">媽媽，你睡了嗎？</p>
+    <h2>今晚，想聽點什麼？</h2>
+    <div class="intro"><p>聽聽不同的生命故事，也許能從中看見自己，發現更多可能。</p></div>
     <div class="cards">
       <div class="card">
         <h3>Podcast《媽媽，你睡了嗎？》</h3>
-        <p>訪談媽媽、支持媽媽的工作者和各領域專家。中英雙語，每週更新。</p>
+        <p>兩個婦產科媽媽的深夜陪伴。透過訪談媽媽、支持媽媽的工作者及各領域專家，一起探索如何更好地支持女性與家庭。</p>
         <a href="https://portaly.cc/dearmama.tw" target="_blank" rel="noopener noreferrer">收聽最新一集</a>
       </div>
       <div class="card">
+        <span class="tag">特別企劃</span>
         <h3>擁抱媽媽一百天</h3>
-        <p>每天擁抱一位媽媽，用幾個問題，記下她的心聲。</p>
-        <a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">到粉專聽她們說</a>
+        <p>每天擁抱一位媽媽，透過幾個問題，記錄她的心聲。</p>
+        <a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">聽聽媽媽們的故事</a>
       </div>
+      <!-- 深夜獨白：尚未正式實施，整張卡片隱藏
       <div class="card">
         <h3>深夜獨白</h3>
-        <p>醫師在深夜，對還醒著的你說幾句話。</p>
-        <a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">觀看影音</a>
+        <p>在那些睡眠不斷被中斷的夜晚，想對還醒著的你說幾句話。</p>
+        <a href="#">觀看影音</a>
       </div>
+      -->
       <div class="card">
+        <span class="tag">特別企劃</span>
         <h3>苦水回收日</h3>
-        <p>說不出口的委屈，這裡收。</p>
-        <a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">了解怎麼參加</a>
+        <p>邀請媽媽們一起吐吐苦水，由各領域專家陪伴、傾聽與交流。</p>
+        <!-- TODO：活動回顧貼文網址待補，補上後換成 <a href="回顧網址">活動回顧</a> -->
       </div>
     </div>
   </div>
 </section>
 
+<!-- 6. 深夜來信 -->
 <section class="wrap block" id="letter">
   <div class="letter">
     <div class="letter-text">
-      <h2>訂閱深夜來信</h2>
-      <p>不用每天上線，也不用加入群組。告訴我們你在哪一站，我們只寄你這一站用得到的內容和活動。</p>
-      <p>需要的時候回來，完成了就安心離開。</p>
+      <h2>今晚，寄封信給你。</h2>
+      <p>告訴我們你目前走到了哪裡、關心哪些事情，我們會透過深夜來信，與你分享適合的知識、故事、活動與資源。</p>
+      <p>不必每天報到，也不用擔心錯過什麼。按照自己的步調，在需要的時候回來就好。</p>
     </div>
-    <!-- TODO：選定電子報工具（如 MailerLite、Brevo）後，把 action 換成它的表單網址，並把按鈕的 disabled 拿掉 -->
-    <form action="#" method="post" onsubmit="return false;">
-      <label class="field">Email
-        <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+    <form id="letter-form" novalidate data-consent-version="draft-2026-12-19">
+      <label class="field">電子郵件 <span class="req" aria-hidden="true">*</span>
+        <input type="email" name="email" autocomplete="email" required aria-describedby="err-email">
       </label>
-      <label class="field">我現在在
-        <select name="stage">
-          <option value="">請選擇一站</option>
-          <option>正在考慮成為父母</option>
-          <option>備孕與生育探索</option>
-          <option>懷孕中</option>
-          <option>第四孕期（產後三個月）</option>
-          <option>育兒中的父母</option>
-          <option>重新探索自己</option>
-          <option>成為陪伴者</option>
-        </select>
+      <p class="err" id="err-email" data-err="email" hidden>請填寫正確的電子郵件。</p>
+
+      <label class="field">希望我們怎麼稱呼你？ <span class="opt">選填</span>
+        <input type="text" name="display_name" autocomplete="nickname" maxlength="40">
       </label>
-      <fieldset>
-        <legend>我最近需要（可複選）</legend>
+
+      <fieldset aria-describedby="err-role">
+        <legend>你在這段旅程中的角色？ <span class="req" aria-hidden="true">*</span> <span class="opt">可複選</span></legend>
         <div class="checks">
-          <label><input type="checkbox" name="needs" value="孕產知識">孕產知識</label>
-          <label><input type="checkbox" name="needs" value="情緒支持">情緒支持</label>
-          <label><input type="checkbox" name="needs" value="睡眠與喘息">睡眠與喘息</label>
-          <label><input type="checkbox" name="needs" value="伴侶溝通">伴侶溝通</label>
-          <label><input type="checkbox" name="needs" value="照顧資源">照顧資源</label>
-          <label><input type="checkbox" name="needs" value="重返職場">重返職場</label>
-          <label><input type="checkbox" name="needs" value="自我成長">自我成長</label>
+          <label><input type="checkbox" name="role" value="woman">女性／媽媽</label>
+          <label><input type="checkbox" name="role" value="man">男性／爸爸</label>
+          <label><input type="checkbox" name="role" value="partner">伴侶</label>
+          <label><input type="checkbox" name="role" value="family_friend">家人／朋友</label>
+          <label><input type="checkbox" name="role" value="professional">專業人士</label>
+          <label><input type="checkbox" name="role" value="other">其他</label>
+          <label><input type="checkbox" name="role" value="undisclosed" data-exclusive>暫不透露</label>
         </div>
+        <p class="err" id="err-role" data-err="role" hidden>請至少選一項，也可以選「暫不透露」。</p>
       </fieldset>
-      <label class="consent"><input type="checkbox" name="consent" required>我同意 Dear Mama 使用以上資料寄送內容與活動資訊。我們不會詢問病史，也可以隨時一鍵退訂。</label>
+
+      <fieldset aria-describedby="err-stage">
+        <legend>此刻，你走到了哪裡？ <span class="req" aria-hidden="true">*</span> <span class="opt">可複選</span></legend>
+        <div class="checks">
+          <label><input type="checkbox" name="stage" value="considering">考慮成為父母</label>
+          <label><input type="checkbox" name="stage" value="preparing">備孕階段</label>
+          <label><input type="checkbox" name="stage" value="pregnant">懷孕階段</label>
+          <label><input type="checkbox" name="stage" value="postpartum">產後一年</label>
+          <label><input type="checkbox" name="stage" value="parenting">育兒中</label>
+          <label><input type="checkbox" name="stage" value="self">探索自己</label>
+          <label><input type="checkbox" name="stage" value="supporter">成為陪伴者</label>
+          <label><input type="checkbox" name="stage" value="unsure" data-exclusive>還不確定，先來看看</label>
+        </div>
+        <p class="err" id="err-stage" data-err="stage" hidden>請至少選一項，也可以選「還不確定，先來看看」。</p>
+      </fieldset>
+
+      <div id="cond-wrap" class="cond" hidden>
+        <p class="cond-title">想多說一點嗎？（全部選填，可以不回答）</p>
+        <label class="field" data-cond="considering" hidden>是否已有生育計畫？
+          <select name="plan"><option value="">不回答</option><option value="has_plan">已有計畫</option><option value="thinking">還在考慮</option></select>
+        </label>
+        <label class="field" data-cond="preparing" hidden>目前備孕到哪裡？
+          <select name="prep_phase"><option value="">不回答</option><option value="starting">剛開始準備</option><option value="trying">已經嘗試一段時間</option></select>
+        </label>
+        <label class="field" data-cond="pregnant" hidden>目前在第幾孕期？
+          <select name="trimester"><option value="">不回答</option><option value="t1">第一孕期（13 週以前）</option><option value="t2">第二孕期（14–27 週）</option><option value="t3">第三孕期（28 週以後）</option></select>
+        </label>
+        <label class="field" data-cond="postpartum" hidden>產後幾個月？
+          <select name="pp_months"><option value="">不回答</option><option value="0_3">0–3 個月</option><option value="4_6">4–6 個月</option><option value="7_11">7–11 個月</option></select>
+        </label>
+        <fieldset data-cond="parenting" hidden>
+          <legend>孩子的年齡（可複選）</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="child_age" value="1_3">1–3 歲</label>
+            <label><input type="checkbox" name="child_age" value="3_6">3–6 歲</label>
+            <label><input type="checkbox" name="child_age" value="6_12">6–12 歲</label>
+            <label><input type="checkbox" name="child_age" value="12_plus">12 歲以上</label>
+          </div>
+        </fieldset>
+        <fieldset data-cond="supporter" hidden>
+          <legend>有興趣提供哪些支持？（可複選）</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="support_offer" value="share">經驗分享</label>
+            <label><input type="checkbox" name="support_offer" value="events">活動協助</label>
+            <label><input type="checkbox" name="support_offer" value="pro">專業合作</label>
+          </div>
+        </fieldset>
+        <p class="note">我們只會記錄粗略的區間和填寫日期，不會詢問病史或孩子的姓名、生日。</p>
+      </div>
+
+      <fieldset aria-describedby="err-needs">
+        <legend>此刻，你需要什麼？ <span class="req" aria-hidden="true">*</span> <span class="opt">可複選</span></legend>
+        <div class="checks">
+          <label><input type="checkbox" name="needs" value="body">身體健康</label>
+          <label><input type="checkbox" name="needs" value="emotion">情緒與壓力</label>
+          <label><input type="checkbox" name="needs" value="sleep">睡眠與休息</label>
+          <label><input type="checkbox" name="needs" value="partner">伴侶關係</label>
+          <label><input type="checkbox" name="needs" value="family">家庭關係</label>
+          <label><input type="checkbox" name="needs" value="parenting">育兒與照顧</label>
+          <label><input type="checkbox" name="needs" value="career">工作與職涯</label>
+          <label><input type="checkbox" name="needs" value="finance">家庭財務</label>
+          <label><input type="checkbox" name="needs" value="growth">自我成長</label>
+          <label><input type="checkbox" name="needs" value="other">其他需求</label>
+          <label><input type="checkbox" name="needs" value="exploring" data-exclusive>目前沒有特定需求，想先探索</label>
+        </div>
+        <p class="err" id="err-needs" data-err="needs" hidden>請至少選一項，也可以選「目前沒有特定需求，想先探索」。</p>
+      </fieldset>
+
+      <label class="consent"><input type="checkbox" name="consent" aria-describedby="err-consent"><span>我已閱讀個資告知事項（準備中），並同意 Dear Mama 使用我提供的資料，依照我的偏好寄送相關內容及活動資訊。我可以隨時修改偏好或取消訂閱。</span></label>
+      <p class="err" id="err-consent" data-err="consent" hidden>請閱讀並勾選同意，才能訂閱。</p>
+
+      <!-- 正式開放後：按鈕改為「訂閱深夜來信」、拿掉 disabled，小字改為「你可以隨時修改訂閱偏好或取消訂閱。」 -->
       <button type="submit" class="btn btn-dark" disabled>即將開放訂閱</button>
-      <p class="note">訂閱功能準備中。開放前，可以先追蹤我們的<a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">粉絲專頁</a>。</p>
+      <p class="note">我們正在準備深夜來信，在這之前，歡迎先到<a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">粉絲專頁</a>和我們相遇。</p>
     </form>
   </div>
 </section>
 
-<section class="band-dark" id="journey">
+<!-- 7. 成為父母旅舍 -->
+<section class="band-dark" id="dear-journey">
   <div class="wrap block split">
     <div>
-      <p class="kicker">PARENTHOOD JOURNEY 成為父母旅程</p>
-      <h2>講座、工作坊，和一起走的旅伴</h2>
-      <p>同一個預產期、同一種煩惱、同一場講座，讓你自然遇到懂你的人。</p>
+      <p class="kicker">Dear Journey｜成為父母旅舍</p>
+      <h2>下一站，一起出發？</h2>
+      <p>學習成為父母，不一定要坐下來上一堂課。</p>
+      <p>一場講座、一次旅行、一場演出，或是與其他旅伴的交流，都可能讓我們更認識自己，也更理解彼此。</p>
     </div>
-    <a class="btn btn-gold" href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">看近期活動</a>
+    <details class="events">
+      <summary class="btn btn-gold">探索近期活動</summary>
+      <p class="empty">目前還沒有確定的活動。<a href="#letter">訂閱深夜來信</a>，新活動開放時會第一時間通知你。</p>
+    </details>
   </div>
 </section>
 
-<section class="wrap block" id="hosts">
-  <h2>陪你的人</h2>
-  <p class="intro">婦產科專業的俐伶醫師和小牛醫師，陪你一起認識你的心理和身體。</p>
+<!-- 8. 關於我們 -->
+<section class="wrap block" id="about">
+  <h2>這段旅程，我們也正在走。</h2>
+  <div class="about-intro">
+    <p>我們是婦產科醫師，也是媽媽。</p>
+    <p>在診間，我們陪伴女性迎接新生命。<br>在生活中，我們也和你們一樣，學習如何成為父母。</p>
+    <p>有些事情，醫學教會了我們。<br>有些事情，成為媽媽之後才慢慢明白。</p>
+    <p>我們希望結合專業與生活經驗，讓成為父母的旅程，多一些準備、多一些選擇，也多一些陪伴。</p>
+  </div>
   <div class="hosts">
     <div class="host">
       <h3>林俐伶 醫師</h3>
-      <p class="role">母胎醫學醫師｜遺傳諮詢｜二寶媽</p>
-      <p>專長高危險妊娠與遺傳諮詢。善良，而且有力量。</p>
+      <p class="role"><span>婦產科醫師暨母胎醫學專科醫師</span><span>遺傳諮詢碩士</span><span>黃金單身二寶媽</span></p>
+      <p>喜歡學習、探索世界，也相信每個人都可以擁有經營自己人生的能力與自由。</p>
     </div>
     <div class="host">
       <h3>小牛 醫師</h3>
-      <p class="role">婦產科醫師｜節目共同主持人</p>
-      <p>［請小牛補一句自我介紹］</p>
+      <p class="role"><span>婦產科醫師</span><span>胚胎學碩士</span><span>幸福人妻一寶媽</span></p>
+      <!-- 小牛的介紹：由小牛自行補充，確認後再加上 <p>…</p> -->
     </div>
   </div>
 </section>
 
+<!-- 9. 合作邀約 -->
 <section class="band-light" id="work">
   <div class="wrap block split">
     <div>
-      <h2>邀請我們到你的現場</h2>
-      <p>健康講座｜主題工作坊｜專業內容合作</p>
-      <p>月子中心、爸媽教室、學校與企業，我們把醫學講得聽得懂、用得上。</p>
+      <h2>讓我們一起，做點不一樣的事。</h2>
+      <p><strong>健康講座｜主題工作坊｜專業內容合作</strong></p>
+      <p>歡迎月子中心、爸媽教室、學校、企業，以及理念相近的各領域夥伴，和我們一起探索更多支持女性、伴侶與家庭的方式。</p>
     </div>
-    <a class="btn btn-dark" href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">私訊粉專洽談合作</a>
+    <a class="btn btn-dark" href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">聊聊合作的可能</a>
   </div>
 </section>
 
+<!-- 10. 頁尾 -->
 <div class="wrap">
   <footer>
-    <span class="motto">媽媽，你睡了嗎？Dear Mama</span>
+    <div class="names">
+      <p>Dear Mama｜媽媽，你睡了嗎？</p>
+      <p>Dear Journey｜成為父母旅舍</p>
+      <p class="slogan">這段旅程，你不孤單。</p>
+    </div>
     <nav aria-label="頁尾連結">
       <a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a href="https://portaly.cc/dearmama.tw" target="_blank" rel="noopener noreferrer">所有收聽連結</a>
+      <a href="https://portaly.cc/dearmama.tw" target="_blank" rel="noopener noreferrer">節目收聽</a>
       <a href="https://portaly.cc/dearmama.tw/support" target="_blank" rel="noopener noreferrer">成為村民</a>
-      <a href="en/" lang="en" hreflang="en">English</a>
+      <a href="/en/" lang="en" hreflang="en" data-lang-switch>English</a>
     </nav>
   </footer>
 </div>
 
+<script src="/assets/site.js"></script>
 </body>
 </html>
