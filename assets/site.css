@@ -159,3 +159,5 @@ footer nav a { padding: 8px 0; display: inline-block; }
 .past-card p { margin: 0; font-size: .98rem; }
 .past-card a { font-weight: 700; margin-top: auto; padding: 4px 0; }
 #dear-journey .block { padding-bottom: 40px; }
+.work-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mail-note { margin: 0; font-size: .92rem; }
