@@ -147,3 +147,15 @@ footer nav a { padding: 8px 0; display: inline-block; }
   .block { padding-top: 56px; padding-bottom: 56px; }
   .hero { padding-top: 18px; }
 }
+
+/* 走過的旅程（成為父母旅舍內） */
+.past { padding-bottom: 72px; }
+.past h3 { margin: 0 0 6px; font-size: 1.4rem; color: var(--bg); }
+.past-intro { margin: 0 0 18px; }
+.past-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.past-card { background: var(--panel); color: var(--ink); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.past-card .tag { font-size: .85rem; font-weight: 700; color: var(--gold-text); }
+.past-card h4 { margin: 0; font-size: 1.18rem; }
+.past-card p { margin: 0; font-size: .98rem; }
+.past-card a { font-weight: 700; margin-top: auto; padding: 4px 0; }
+#dear-journey .block { padding-bottom: 40px; }
