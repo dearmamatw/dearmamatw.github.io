@@ -118,21 +118,30 @@
   <h2 id="needs-title">What do you need right now?</h2>
   <div class="intro"><p>Let's start with what matters most to you.</p></div>
   <div class="needs" role="group" aria-label="Filter resources by need">
-    <button type="button" class="need" data-need="body" aria-pressed="false">Physical Health</button>
-    <button type="button" class="need" data-need="emotion" aria-pressed="false">Emotions &amp; Stress</button>
-    <button type="button" class="need" data-need="sleep" aria-pressed="false">Sleep &amp; Rest</button>
-    <button type="button" class="need" data-need="partner" aria-pressed="false">Partner Relationships</button>
-    <button type="button" class="need" data-need="family" aria-pressed="false">Family Relationships</button>
-    <button type="button" class="need" data-need="parenting" aria-pressed="false">Parenting &amp; Caregiving</button>
-    <button type="button" class="need" data-need="career" aria-pressed="false">Work &amp; Career</button>
-    <button type="button" class="need" data-need="finance" aria-pressed="false">Family Finances</button>
-    <button type="button" class="need" data-need="growth" aria-pressed="false">Personal Growth</button>
+    <div class="need-group">
+      <p class="need-layer"><span>ME</span>Caring for myself</p>
+      <button type="button" class="need" data-need="body" data-label="Care for My Body" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><span class="need-title">Care for My Body</span><span class="need-desc">Fertility, pregnancy care, nutrition, movement and sleep</span></button>
+      <button type="button" class="need" data-need="emotion" data-label="Settle My Emotions" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/></svg><span class="need-title">Settle My Emotions</span><span class="need-desc">Anxiety, low mood, stress and coping</span></button>
+      <button type="button" class="need" data-need="growth" data-label="Explore Myself" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg><span class="need-title">Explore Myself</span><span class="need-desc">Interests, dreams, identity and life direction</span></button>
+    </div>
+    <div class="need-group">
+      <p class="need-layer"><span>WE</span>Understanding each other</p>
+      <button type="button" class="need" data-need="partner" data-label="Nurture Our Partnership" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg><span class="need-title">Nurture Our Partnership</span><span class="need-desc">Communication, sharing the load, conflict and intimacy</span></button>
+      <button type="button" class="need" data-need="parenting" data-label="Be with My Child" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg><span class="need-title">Be with My Child</span><span class="need-desc">Feeding, routines, connection and raising children</span></button>
+      <button type="button" class="need" data-need="family" data-label="Understand My Family" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span class="need-title">Understand My Family</span><span class="need-desc">In-laws, family of origin, boundaries and parenting views</span></button>
+    </div>
+    <div class="need-group">
+      <p class="need-layer"><span>VILLAGE</span>Finding support</p>
+      <button type="button" class="need" data-need="support" data-label="Find Helping Hands" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg><span class="need-title">Find Helping Hands</span><span class="need-desc">Postpartum centres, doulas, nannies, childcare and respite</span></button>
+      <button type="button" class="need" data-need="career" data-label="Plan My Career" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="need-title">Plan My Career</span><span class="need-desc">Parental leave, returning to work and career choices</span></button>
+      <button type="button" class="need" data-need="finance" data-label="Manage Our Finances" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span class="need-title">Manage Our Finances</span><span class="need-desc">Costs of raising a child, subsidies, budgeting and insurance</span></button>
+    </div>
   </div>
   <div class="resources" data-label-all="All resources" data-label-filtered="{need}: {n} resource(s)">
     <p class="res-status" id="res-status" aria-live="polite">All resources</p>
     <ul class="res-list">
       <li data-needs="partner growth"><a href="https://dearmamatw.github.io/To-have-child-or-not-to-have-child/" target="_blank" rel="noopener noreferrer">To have a child, or not?<small>Considering Parenthood · in Chinese</small></a></li>
-      <li data-needs="family parenting emotion sleep"><a href="https://dearmamatw.github.io/Postpartum-plan/" target="_blank" rel="noopener noreferrer">A postpartum plan to make before birth<small>Pregnancy · First Year · in Chinese</small></a></li>
+      <li data-needs="family parenting emotion body support"><a href="https://dearmamatw.github.io/Postpartum-plan/" target="_blank" rel="noopener noreferrer">A postpartum plan to make before birth<small>Pregnancy · First Year · in Chinese</small></a></li>
       <li data-needs="partner body"><a href="https://dearmamatw.github.io/Perinatal-intimacy-survey/" target="_blank" rel="noopener noreferrer">Intimacy during pregnancy: a survey<small>Pregnancy · in Chinese</small></a></li>
       <li data-needs="partner family"><a href="https://dearmamatw.github.io/Happy_father_day/" target="_blank" rel="noopener noreferrer">A Father's Day surprise from moms to dads<small>Raising Children · in Chinese</small></a></li>
     </ul>
@@ -257,15 +266,15 @@
       <fieldset aria-describedby="err-needs">
         <legend>What matters to you right now? <span class="req" aria-hidden="true">*</span> <span class="opt">Choose any</span></legend>
         <div class="checks">
-          <label><input type="checkbox" name="needs" value="body">Physical Health</label>
-          <label><input type="checkbox" name="needs" value="emotion">Emotions &amp; Stress</label>
-          <label><input type="checkbox" name="needs" value="sleep">Sleep &amp; Rest</label>
-          <label><input type="checkbox" name="needs" value="partner">Partner Relationships</label>
-          <label><input type="checkbox" name="needs" value="family">Family Relationships</label>
-          <label><input type="checkbox" name="needs" value="parenting">Parenting &amp; Caregiving</label>
-          <label><input type="checkbox" name="needs" value="career">Work &amp; Career</label>
-          <label><input type="checkbox" name="needs" value="finance">Family Finances</label>
-          <label><input type="checkbox" name="needs" value="growth">Personal Growth</label>
+          <label><input type="checkbox" name="needs" value="body">Care for My Body</label>
+          <label><input type="checkbox" name="needs" value="emotion">Settle My Emotions</label>
+          <label><input type="checkbox" name="needs" value="growth">Explore Myself</label>
+          <label><input type="checkbox" name="needs" value="partner">Nurture Our Partnership</label>
+          <label><input type="checkbox" name="needs" value="parenting">Be with My Child</label>
+          <label><input type="checkbox" name="needs" value="family">Understand My Family</label>
+          <label><input type="checkbox" name="needs" value="support">Find Helping Hands</label>
+          <label><input type="checkbox" name="needs" value="career">Plan My Career</label>
+          <label><input type="checkbox" name="needs" value="finance">Manage Our Finances</label>
           <label><input type="checkbox" name="needs" value="other">Other Needs</label>
           <label><input type="checkbox" name="needs" value="exploring" data-exclusive>Just Exploring</label>
         </div>

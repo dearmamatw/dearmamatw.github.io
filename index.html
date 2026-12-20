@@ -118,22 +118,31 @@
   <h2 id="needs-title">此刻，你需要什麼？</h2>
   <div class="intro"><p>從你現在最關心的事情開始吧！</p></div>
   <div class="needs" role="group" aria-label="依需求篩選資源">
-    <button type="button" class="need" data-need="body" aria-pressed="false">身體健康</button>
-    <button type="button" class="need" data-need="emotion" aria-pressed="false">情緒與壓力</button>
-    <button type="button" class="need" data-need="sleep" aria-pressed="false">睡眠與休息</button>
-    <button type="button" class="need" data-need="partner" aria-pressed="false">伴侶關係</button>
-    <button type="button" class="need" data-need="family" aria-pressed="false">家庭關係</button>
-    <button type="button" class="need" data-need="parenting" aria-pressed="false">育兒與照顧</button>
-    <button type="button" class="need" data-need="career" aria-pressed="false">工作與職涯</button>
-    <button type="button" class="need" data-need="finance" aria-pressed="false">家庭財務</button>
-    <button type="button" class="need" data-need="growth" aria-pressed="false">自我成長</button>
+    <div class="need-group">
+      <p class="need-layer"><span>ME</span>照顧自己</p>
+      <button type="button" class="need" data-need="body" data-label="照顧身體" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><span class="need-title">照顧身體</span><span class="need-desc">生育健康、孕產照護、營養、運動與睡眠</span></button>
+      <button type="button" class="need" data-need="emotion" data-label="安頓情緒" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/></svg><span class="need-title">安頓情緒</span><span class="need-desc">焦慮、低落、壓力與心理調適</span></button>
+      <button type="button" class="need" data-need="growth" data-label="探索自己" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg><span class="need-title">探索自己</span><span class="need-desc">興趣、夢想、自我認同與人生方向</span></button>
+    </div>
+    <div class="need-group">
+      <p class="need-layer"><span>WE</span>理解彼此</p>
+      <button type="button" class="need" data-need="partner" data-label="經營伴侶" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg><span class="need-title">經營伴侶</span><span class="need-desc">溝通、分工、衝突與親密關係</span></button>
+      <button type="button" class="need" data-need="parenting" data-label="陪伴孩子" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg><span class="need-title">陪伴孩子</span><span class="need-desc">哺乳餵養、孩子作息、親子互動與教養</span></button>
+      <button type="button" class="need" data-need="family" data-label="理解家人" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span class="need-title">理解家人</span><span class="need-desc">長輩相處、原生家庭、家庭界線與育兒觀念</span></button>
+    </div>
+    <div class="need-group">
+      <p class="need-layer"><span>VILLAGE</span>找到支持</p>
+      <button type="button" class="need" data-need="support" data-label="尋找幫手" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg><span class="need-title">尋找幫手</span><span class="need-desc">月子中心、月嫂、保母、托育與喘息資源</span></button>
+      <button type="button" class="need" data-need="career" data-label="規劃職涯" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="need-title">規劃職涯</span><span class="need-desc">產假、育嬰假、重返職場與工作選擇</span></button>
+      <button type="button" class="need" data-need="finance" data-label="管理財務" aria-pressed="false"><svg class="need-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span class="need-title">管理財務</span><span class="need-desc">生養費用、政府補助、家庭理財與保險</span></button>
+    </div>
   </div>
   <div class="resources" data-label-all="目前的所有資源" data-label-filtered="「{need}」相關資源：{n} 則">
     <p class="res-status" id="res-status" aria-live="polite">目前的所有資源</p>
     <!-- 資源標籤：data-needs 用需求代碼，新增資源時一起標上 -->
     <ul class="res-list">
       <li data-needs="partner growth"><a href="https://dearmamatw.github.io/To-have-child-or-not-to-have-child/" target="_blank" rel="noopener noreferrer">生與不生的大哉問<small>考慮成為父母</small></a></li>
-      <li data-needs="family parenting emotion sleep"><a href="https://dearmamatw.github.io/Postpartum-plan/" target="_blank" rel="noopener noreferrer">產前就要先準備好的產後避難計劃<small>懷孕階段・產後一年</small></a></li>
+      <li data-needs="family parenting emotion body support"><a href="https://dearmamatw.github.io/Postpartum-plan/" target="_blank" rel="noopener noreferrer">產前就要先準備好的產後避難計劃<small>懷孕階段・產後一年</small></a></li>
       <li data-needs="partner body"><a href="https://dearmamatw.github.io/Perinatal-intimacy-survey/" target="_blank" rel="noopener noreferrer">孕期親密關係田野大調查<small>懷孕階段</small></a></li>
       <li data-needs="partner family"><a href="https://dearmamatw.github.io/Happy_father_day/" target="_blank" rel="noopener noreferrer">媽媽們準備給爸爸的父親節彩蛋<small>育兒中</small></a></li>
     </ul>
@@ -258,15 +267,15 @@
       <fieldset aria-describedby="err-needs">
         <legend>此刻，你需要什麼？ <span class="req" aria-hidden="true">*</span> <span class="opt">可複選</span></legend>
         <div class="checks">
-          <label><input type="checkbox" name="needs" value="body">身體健康</label>
-          <label><input type="checkbox" name="needs" value="emotion">情緒與壓力</label>
-          <label><input type="checkbox" name="needs" value="sleep">睡眠與休息</label>
-          <label><input type="checkbox" name="needs" value="partner">伴侶關係</label>
-          <label><input type="checkbox" name="needs" value="family">家庭關係</label>
-          <label><input type="checkbox" name="needs" value="parenting">育兒與照顧</label>
-          <label><input type="checkbox" name="needs" value="career">工作與職涯</label>
-          <label><input type="checkbox" name="needs" value="finance">家庭財務</label>
-          <label><input type="checkbox" name="needs" value="growth">自我成長</label>
+          <label><input type="checkbox" name="needs" value="body">照顧身體</label>
+          <label><input type="checkbox" name="needs" value="emotion">安頓情緒</label>
+          <label><input type="checkbox" name="needs" value="growth">探索自己</label>
+          <label><input type="checkbox" name="needs" value="partner">經營伴侶</label>
+          <label><input type="checkbox" name="needs" value="parenting">陪伴孩子</label>
+          <label><input type="checkbox" name="needs" value="family">理解家人</label>
+          <label><input type="checkbox" name="needs" value="support">尋找幫手</label>
+          <label><input type="checkbox" name="needs" value="career">規劃職涯</label>
+          <label><input type="checkbox" name="needs" value="finance">管理財務</label>
           <label><input type="checkbox" name="needs" value="other">其他需求</label>
           <label><input type="checkbox" name="needs" value="exploring" data-exclusive>目前沒有特定需求，想先探索</label>
         </div>
