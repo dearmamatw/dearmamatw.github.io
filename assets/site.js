@@ -8,6 +8,16 @@
 
   // 選好電子報／CRM 工具並完成個資與資安驗收後，才填入網址並啟用按鈕。
   var SUBSCRIBE_ENDPOINT = "";
+  // 填入網址後，訂閱開放：各站與資源結果的「深夜來信」出口一起出現，按鈕啟用
+  var SUBSCRIBE_OPEN = !!SUBSCRIBE_ENDPOINT || /[?&]preview-open\b/.test(location.search);
+
+  if (SUBSCRIBE_OPEN) {
+    document.querySelectorAll(".station .letter-cta").forEach(function (a) { a.hidden = false; });
+    var btn = document.querySelector('#letter-form button[type="submit"]');
+    if (btn) { btn.disabled = false; btn.textContent = btn.getAttribute("data-open-label"); }
+    var note = document.getElementById("pre-note");
+    if (note) note.textContent = note.getAttribute("data-open-note");
+  }
 
   /* ---------- 1. 需求標籤篩選 ---------- */
   var needBtns = document.querySelectorAll(".need");
@@ -35,6 +45,17 @@
     if (resEmpty && code) {
       var link = resEmpty.querySelector("a");
       if (link) link.setAttribute("data-prefill-need", code);
+    }
+    // 有結果時，結果下方出現「想收到這個需求的深夜來信」
+    var cta = document.getElementById("res-cta");
+    if (cta) {
+      var show = SUBSCRIBE_OPEN && !!code && shown > 0;
+      cta.hidden = !show;
+      if (show) {
+        var a = cta.querySelector("a");
+        a.textContent = cta.getAttribute("data-label").replace("{need}", label);
+        a.setAttribute("data-prefill-need", code);
+      }
     }
   }
 
@@ -162,4 +183,13 @@
   // 供測試使用
   window.DearMamaForm = { validate: validate, collect: collect, updateConditional: updateConditional };
   updateConditional();
+  // 合作邀約：複製信箱
+  document.querySelectorAll(".copy-mail").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.getAttribute("data-copy"), label = b.textContent;
+      var done = function () { b.textContent = b.getAttribute("data-done"); setTimeout(function () { b.textContent = label; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () { window.prompt("", text); }); }
+      else { window.prompt("", text); }
+    });
+  });
 })();

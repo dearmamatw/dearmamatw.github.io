@@ -64,6 +64,7 @@
         <h3>Considering Parenthood</h3>
         <p>Before making a decision, take some time to understand yourself and each other.</p>
         <ul><li><a href="https://dearmamatw.github.io/To-have-child-or-not-to-have-child/" target="_blank" rel="noopener noreferrer">To have a child, or not? <small lang="zh-Hant">（中文）</small> <span aria-hidden="true">→</span></a></li></ul>
+        <a class="letter-cta" href="#letter" data-prefill-stage="considering" hidden>Get Midnight Letters for this stage <span aria-hidden="true">→</span></a>
       </article>
       <article class="station">
         <h3>Preparing for Pregnancy</h3>
@@ -77,16 +78,19 @@
           <li><a href="https://dearmamatw.github.io/Postpartum-plan/" target="_blank" rel="noopener noreferrer">A postpartum plan to make before birth <small lang="zh-Hant">（中文）</small> <span aria-hidden="true">→</span></a></li>
           <li><a href="https://dearmamatw.github.io/Perinatal-intimacy-survey/" target="_blank" rel="noopener noreferrer">Intimacy during pregnancy: a survey <small lang="zh-Hant">（中文）</small> <span aria-hidden="true">→</span></a></li>
         </ul>
+        <a class="letter-cta" href="#letter" data-prefill-stage="pregnant" hidden>Get Midnight Letters for this stage <span aria-hidden="true">→</span></a>
       </article>
       <article class="station">
         <h3>The First Year After Birth</h3>
         <p>Adjust to life as a family and learn to care for your baby, yourself, and each other.</p>
         <ul><li><a href="https://dearmamatw.github.io/Postpartum-plan/" target="_blank" rel="noopener noreferrer">Postpartum plan <small lang="zh-Hant">（中文）</small> <span aria-hidden="true">→</span></a></li></ul>
+        <a class="letter-cta" href="#letter" data-prefill-stage="postpartum" hidden>Get Midnight Letters for this stage <span aria-hidden="true">→</span></a>
       </article>
       <article class="station">
         <h3>Raising Children</h3>
         <p>As our children grow, so do we.</p>
         <ul><li><a href="https://dearmamatw.github.io/Happy_father_day/" target="_blank" rel="noopener noreferrer">A Father's Day surprise from moms to dads <small lang="zh-Hant">（中文）</small> <span aria-hidden="true">→</span></a></li></ul>
+        <a class="letter-cta" href="#letter" data-prefill-stage="parenting" hidden>Get Midnight Letters for this stage <span aria-hidden="true">→</span></a>
       </article>
       <article class="station">
         <h3>Discovering Yourself</h3>
@@ -97,6 +101,7 @@
         <h3>Supporting Others</h3>
         <p>The paths you have walked may become a source of strength for someone else.</p>
         <ul><li><a href="https://portaly.cc/dearmama.tw/support" target="_blank" rel="noopener noreferrer">Join Our Village <span aria-hidden="true">→</span></a></li></ul>
+        <a class="letter-cta" href="#letter" data-prefill-stage="supporter" hidden>Get Midnight Letters for this stage <span aria-hidden="true">→</span></a>
       </article>
       <article class="station unsure">
         <h3>Not sure where you are?</h3>
@@ -131,6 +136,7 @@
       <li data-needs="partner body"><a href="https://dearmamatw.github.io/Perinatal-intimacy-survey/" target="_blank" rel="noopener noreferrer">Intimacy during pregnancy: a survey<small>Pregnancy · in Chinese</small></a></li>
       <li data-needs="partner family"><a href="https://dearmamatw.github.io/Happy_father_day/" target="_blank" rel="noopener noreferrer">A Father's Day surprise from moms to dads<small>Raising Children · in Chinese</small></a></li>
     </ul>
+    <p class="letter-cta res-cta" id="res-cta" data-label="Get Midnight Letters about “{need}” →" hidden><a href="#letter"></a></p>
     <div class="res-empty" id="res-empty" hidden>
       <p>We're preparing resources on this topic.</p>
       <p>Let us know it matters to you, and we'll send new resources your way: <a href="#letter">Subscribe to Midnight Letters</a></p>
@@ -270,8 +276,8 @@
       <p class="err" id="err-consent" data-err="consent" hidden>Please read and tick the consent box to subscribe.</p>
 
       <!-- After launch: button "Subscribe to Midnight Letters", remove disabled, note "You can update your preferences or unsubscribe at any time." -->
-      <button type="submit" class="btn btn-dark" disabled>Subscriptions Coming Soon</button>
-      <p class="note">Our Midnight Letters are on their way. In the meantime, come say hello on <a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">Facebook</a>.</p>
+      <button type="submit" class="btn btn-dark" disabled data-open-label="Subscribe to Midnight Letters">Subscriptions Coming Soon</button>
+      <p class="note" id="pre-note" data-open-note="You can update your preferences or unsubscribe at any time.">Our Midnight Letters are on their way. In the meantime, come say hello on <a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">Facebook</a>.</p>
     </form>
   </div>
 </section>
@@ -335,7 +341,11 @@
       <p><strong>Health Talks | Themed Workshops | Professional Content Collaboration</strong></p>
       <p>We welcome maternity care centers, prenatal education providers, schools, businesses, and like-minded partners to explore new ways of supporting women, partners, and families.</p>
     </div>
-    <div class="work-cta"><a class="btn btn-dark" href="mailto:dearmama.tw@gmail.com?subject=Collaboration%20inquiry%20%7C%20Dear%20Mama&amp;body=Hello%20Dear%20Mama%20team%2C%0A%0AOrganization%3A%0AContact%20person%20and%20phone%3A%0AType%20of%20collaboration%20%28talk%20/%20workshop%20/%20content%20/%20other%29%3A%0APreferred%20date%20and%20location%3A%0AAudience%20and%20size%3A%0ATopic%20in%20mind%3A%0A%0AThank%20you%21">Let's Talk Collaboration</a><p class="mail-note">Or email us at <a href="mailto:dearmama.tw@gmail.com">dearmama.tw@gmail.com</a></p></div>
+    <div class="work-cta">
+      <p class="work-lead">Want us to speak, run a workshop or create content together?</p>
+      <a class="btn btn-dark" href="mailto:dearmama.tw@gmail.com?subject=Collaboration%20inquiry%20%7C%20Dear%20Mama&amp;body=Hello%20Dear%20Mama%20team%2C%0A%0AOrganization%3A%0AContact%20person%20and%20phone%3A%0AType%20of%20collaboration%20%28talk%20/%20workshop%20/%20content%20/%20other%29%3A%0APreferred%20date%20and%20location%3A%0AAudience%20and%20size%3A%0ATopic%20in%20mind%3A%0A%0AThank%20you%21">Let's Talk Collaboration</a>
+      <p class="mail-note">Or email us at<br><a href="mailto:dearmama.tw@gmail.com">dearmama.tw@gmail.com</a><button type="button" class="copy-mail" data-copy="dearmama.tw@gmail.com" data-done="Copied">Copy</button></p>
+    </div>
   </div>
 </section>
 

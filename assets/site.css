@@ -159,5 +159,13 @@ footer nav a { padding: 8px 0; display: inline-block; }
 .past-card p { margin: 0; font-size: .98rem; }
 .past-card a { font-weight: 700; margin-top: auto; padding: 4px 0; }
 #dear-journey .block { padding-bottom: 40px; }
-.work-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.mail-note { margin: 0; font-size: .92rem; }
+.work-cta { display: flex; flex-direction: column; align-items: stretch; gap: 14px; background: var(--bg); border-radius: 24px; padding: 28px; align-self: center; max-width: 420px; }
+.work-lead { margin: 0; font-weight: 700; font-size: 1.05rem; line-height: 1.5; }
+.work-cta .btn { width: 100%; }
+.mail-note { margin: 0; padding-top: 14px; border-top: 1px solid rgba(26, 37, 71, .2); font-size: .92rem; line-height: 1.9; }
+.mail-note a { font-weight: 700; color: var(--ink); }
+.copy-mail { margin-left: 10px; padding: 3px 12px; border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.copy-mail:hover { background: rgba(26, 37, 71, .08); }
+.letter-cta { display: inline-block; margin-top: 8px; font-weight: 700; font-size: .95rem; padding: 6px 0; }
+.res-cta { margin: 14px 0 0; }
+.res-cta a { font-weight: 700; }
