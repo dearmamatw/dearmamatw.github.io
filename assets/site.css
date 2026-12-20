@@ -39,8 +39,8 @@ section { scroll-margin-top: 12px; }
 .hero h1 { margin: 0 0 18px; font-weight: 900; font-size: clamp(2.2rem, 5.4vw, 3.6rem); line-height: 1.25; letter-spacing: .02em; }
 .hero .lead { margin: 0 0 10px; font-size: 1.12rem; max-width: 32em; }
 .hero .lead:last-of-type { margin-bottom: 26px; }
-.hero-photo { flex: 1 1 380px; min-width: 0; background: var(--panel); border-radius: 28px; padding: 28px 24px 0; overflow: hidden; }
-.hero-photo img { width: 100%; max-width: 480px; margin: 0 auto; }
+.hero-photo { flex: 1 1 380px; min-width: 0; background: #dfe3ee; border-radius: 28px; overflow: hidden; }
+.hero-photo img { width: 100%; height: auto; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 1rem; font-family: inherit; border: 0; cursor: pointer; }
 .btn-dark { background: var(--ink); color: var(--panel); }
