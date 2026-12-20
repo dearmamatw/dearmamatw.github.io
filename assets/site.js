@@ -1,0 +1,165 @@
+/* Dear Mama × Dear Journey 首頁互動（中英文共用）
+ * 1. 需求標籤篩選資源
+ * 2. 深夜來信表單：互斥選項、條件式欄位、驗證
+ *    表單在 SUBSCRIBE_ENDPOINT 設定前不會送出任何資料。
+ */
+(function () {
+  "use strict";
+
+  // 選好電子報／CRM 工具並完成個資與資安驗收後，才填入網址並啟用按鈕。
+  var SUBSCRIBE_ENDPOINT = "";
+
+  /* ---------- 1. 需求標籤篩選 ---------- */
+  var needBtns = document.querySelectorAll(".need");
+  var resItems = document.querySelectorAll(".res-list li");
+  var resStatus = document.getElementById("res-status");
+  var resEmpty = document.getElementById("res-empty");
+  var resList = document.querySelector(".res-list");
+  var resBox = document.querySelector(".resources");
+
+  function applyFilter(code, label) {
+    var shown = 0;
+    resItems.forEach(function (li) {
+      var codes = (li.getAttribute("data-needs") || "").split(" ");
+      var match = !code || codes.indexOf(code) !== -1;
+      li.hidden = !match;
+      if (match) shown++;
+    });
+    if (resStatus) {
+      resStatus.textContent = code
+        ? resBox.getAttribute("data-label-filtered").replace("{need}", label).replace("{n}", shown)
+        : resBox.getAttribute("data-label-all");
+    }
+    if (resEmpty) resEmpty.hidden = shown !== 0;
+    if (resList) resList.hidden = shown === 0;
+    if (resEmpty && code) {
+      var link = resEmpty.querySelector("a");
+      if (link) link.setAttribute("data-prefill-need", code);
+    }
+  }
+
+  needBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var on = btn.getAttribute("aria-pressed") === "true";
+      needBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      if (on) { applyFilter(null); return; }
+      btn.setAttribute("aria-pressed", "true");
+      applyFilter(btn.getAttribute("data-need"), btn.textContent.trim());
+    });
+  });
+
+  // 從空狀態連到表單時，幫忙勾好對應需求（使用者仍可修改）
+  // 從某一站連到表單時，幫忙勾好那一站
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var a = e.target.closest("[data-prefill-need], [data-prefill-stage]");
+    if (!a) return;
+    var name = a.hasAttribute("data-prefill-need") ? "needs" : "stage";
+    var code = a.getAttribute(name === "needs" ? "data-prefill-need" : "data-prefill-stage");
+    var box = document.querySelector('input[name="' + name + '"][value="' + code + '"]');
+    if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true })); }
+  });
+
+  // 切換語言時，保留目前所在的區塊（中英文區塊 id 相同）
+  document.querySelectorAll("[data-lang-switch]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var ids = ["journey", "resources", "listen", "letter", "dear-journey", "about", "work"];
+      var current = "";
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight / 3) current = id;
+      });
+      if (current) a.setAttribute("href", a.getAttribute("href").split("#")[0] + "#" + current);
+    });
+  });
+
+  /* ---------- 2. 深夜來信表單 ---------- */
+  var form = document.getElementById("letter-form");
+  if (!form) return;
+
+  // 同一題裡標了 data-exclusive 的選項，和其他選項互斥
+  form.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.type !== "checkbox" || !t.name) return;
+    var group = form.querySelectorAll('input[type="checkbox"][name="' + t.name + '"]');
+    if (t.checked) {
+      group.forEach(function (o) {
+        if (o === t) return;
+        if (t.hasAttribute("data-exclusive") || o.hasAttribute("data-exclusive")) o.checked = false;
+      });
+    }
+    if (t.name === "stage") updateConditional();
+    clearError(t.name);
+  });
+
+  function updateConditional() {
+    var picked = Array.prototype.map.call(form.querySelectorAll('input[name="stage"]:checked'), function (i) { return i.value; });
+    var any = false;
+    form.querySelectorAll("[data-cond]").forEach(function (box) {
+      var show = picked.indexOf(box.getAttribute("data-cond")) !== -1;
+      box.hidden = !show;
+      if (show) any = true;
+      if (!show) {
+        box.querySelectorAll("input, select").forEach(function (f) {
+          if (f.type === "checkbox" || f.type === "radio") f.checked = false; else f.value = "";
+        });
+      }
+    });
+    var wrap = document.getElementById("cond-wrap");
+    if (wrap) wrap.hidden = !any;
+  }
+
+  function setError(name, show) {
+    var el = form.querySelector('[data-err="' + name + '"]');
+    if (el) el.hidden = !show;
+  }
+  function clearError(name) { setError(name, false); }
+
+  function validate() {
+    var ok = true;
+    var email = form.querySelector('input[name="email"]');
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    setError("email", !emailOk); if (!emailOk) ok = false;
+    ["role", "stage", "needs"].forEach(function (n) {
+      var has = form.querySelector('input[name="' + n + '"]:checked');
+      setError(n, !has); if (!has) ok = false;
+    });
+    var consent = form.querySelector('input[name="consent"]').checked;
+    setError("consent", !consent); if (!consent) ok = false;
+    return ok;
+  }
+
+  // 收集資料（使用穩定代碼，不用顯示文字）
+  function collect() {
+    function all(n) { return Array.prototype.map.call(form.querySelectorAll('input[name="' + n + '"]:checked'), function (i) { return i.value; }); }
+    var details = {};
+    form.querySelectorAll("[data-cond]:not([hidden]) select").forEach(function (s) { if (s.value) details[s.name] = s.value; });
+    form.querySelectorAll("[data-cond]:not([hidden]) input[type=checkbox]:checked").forEach(function (c) {
+      (details[c.name] = details[c.name] || []).push(c.value);
+    });
+    return {
+      email: form.email.value.trim(),
+      display_name: form.display_name.value.trim(),
+      language: document.documentElement.lang.indexOf("zh") === 0 ? "zh-Hant" : "en",
+      roles: all("role"), stages: all("stage"), needs: all("needs"),
+      stage_details: details,
+      stage_details_date: new Date().toISOString().slice(0, 10),
+      consent_version: form.getAttribute("data-consent-version")
+    };
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validate()) {
+      var first = form.querySelector(".err:not([hidden])");
+      if (first) first.scrollIntoView({ block: "center" });
+      return;
+    }
+    if (!SUBSCRIBE_ENDPOINT) return; // 尚未開放：不送出任何資料
+    // 串接完成後在此送出 collect() 的結果
+  });
+
+  // 供測試使用
+  window.DearMamaForm = { validate: validate, collect: collect, updateConditional: updateConditional };
+  updateConditional();
+})();
