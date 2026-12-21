@@ -179,7 +179,7 @@
       return;
     }
     if (!SUBSCRIBE_ENDPOINT) return; // 尚未開放：不送出任何資料
-    // 串接完成後在此送出 collect() 的結果
+    // 串接完成後在此送出 collect() 的結果；成功後呼叫 window.dmTrack && dmTrack("subscribe_complete")（只送事件名稱）
   });
 
   // 供測試使用
