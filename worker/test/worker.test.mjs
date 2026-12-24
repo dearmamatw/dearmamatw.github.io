@@ -186,7 +186,7 @@ test("webhook 暗號錯誤：404，不動資料", async () => {
   assert.equal(env.DB.raw.prepare("SELECT count(*) c FROM subscriber_private").get().c, 1);
 });
 
-test("每日清理：未確認超過 30 天刪除，已確認保留", async () => {
+test("每日清理：未確認超過期限刪除，已確認保留", async () => {
   const old = new Date(Date.now() - 31 * 86400000).toISOString();
   const p = await encryptJSON(env, { due_date: null });
   env.DB.raw.prepare("INSERT INTO subscriber_private VALUES ('a', ?, 'v1', 'pending', ?, ?)").run(p, old, old);

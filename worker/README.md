@@ -7,7 +7,7 @@
 - 只把粗分類送進 Brevo：ROLES、STAGES、NEEDS、LANGUAGE、SOURCE、CONSENT_VERSION、STAGE_UPDATED_AT、FIRSTNAME。
 - 預產期與階段細節（孕期、產後月數等）用 AES-GCM 加密，存在我們自己的 D1；email 只存 HMAC 雜湊。
 - 退訂：每封信都用 Brevo 內建的退訂連結（Gmail 也會顯示一鍵退訂）。Brevo 透過 webhook 通知後，D1 裡的資料一起刪除；檢舉垃圾信、信箱無效、聯絡人被刪除時也一樣。
-- 沒按確認信的資料，30 天後自動刪除。
+- 沒按確認信的資料，7 天後自動刪除。
 
 ## 上線步驟（NS 生效後）
 1. `npx wrangler d1 create dearmama-subscribers`，把 database_id 填進 wrangler.toml，再執行 `npx wrangler d1 execute dearmama-subscribers --remote --file=schema.sql`。
