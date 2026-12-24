@@ -237,20 +237,15 @@
         <label class="field" data-cond="preparing" hidden>Where are you in preparing?
           <select name="prep_phase"><option value="">Prefer not to answer</option><option value="starting">Just getting started</option><option value="trying">Trying for a while</option></select>
         </label>
-        <label class="field" data-cond="pregnant" hidden>Which trimester are you in?
-          <select name="trimester"><option value="">Prefer not to answer</option><option value="t1">First (up to 13 weeks)</option><option value="t2">Second (14–27 weeks)</option><option value="t3">Third (28 weeks and later)</option></select>
+        <label class="field" data-cond="pregnant" hidden>Due date (optional)
+          <input type="date" name="due_date" data-date-field>
         </label>
-        <label class="field" data-cond="postpartum" hidden>How many months since birth?
-          <select name="pp_months"><option value="">Prefer not to answer</option><option value="0_3">0–3 months</option><option value="4_6">4–6 months</option><option value="7_11">7–11 months</option></select>
-        </label>
-        <fieldset data-cond="parenting" hidden>
-          <legend>Your children's ages (choose any)</legend>
-          <div class="checks">
-            <label><input type="checkbox" name="child_age" value="1_3">1–3 years</label>
-            <label><input type="checkbox" name="child_age" value="3_6">3–6 years</label>
-            <label><input type="checkbox" name="child_age" value="6_12">6–12 years</label>
-            <label><input type="checkbox" name="child_age" value="12_plus">12 years and older</label>
-          </div>
+        <fieldset data-cond="postpartum parenting" hidden class="kids">
+          <legend>Your child's birth month and year (optional, no day needed)</legend>
+          <div class="kid-row" data-kid="1"><select name="kid_year" aria-label="Birth year" data-date-field><option value="">Year</option></select><select name="kid_month" aria-label="Birth month" data-date-field><option value="">Month</option></select></div>
+          <div class="kid-row" data-kid="2" hidden><select name="kid_year" aria-label="Second child's birth year" data-date-field><option value="">Year</option></select><select name="kid_month" aria-label="Second child's birth month" data-date-field><option value="">Month</option></select></div>
+          <div class="kid-row" data-kid="3" hidden><select name="kid_year" aria-label="Third child's birth year" data-date-field><option value="">Year</option></select><select name="kid_month" aria-label="Third child's birth month" data-date-field><option value="">Month</option></select></div>
+          <button type="button" class="add-kid">+ Add another child</button>
         </fieldset>
         <fieldset data-cond="supporter" hidden>
           <legend>How would you like to support others? (choose any)</legend>
@@ -260,7 +255,9 @@
             <label><input type="checkbox" name="support_offer" value="pro">Professional collaboration</label>
           </div>
         </fieldset>
-        <p class="note">We only keep broad ranges and the date you told us. We never ask for medical history or your children's names or birthdays.</p>
+        <p class="note">We never ask for medical history or your children's names, and we don't collect full birthdays. Due dates and birth months are encrypted, and email services such as Brevo never see them.</p>
+        <label class="consent" id="dates-consent" hidden><input type="checkbox" name="dates_consent" aria-describedby="err-dates"><span>I agree that Dear Mama may store my due date or my children's birth months in encrypted form, only to match letters to my pregnancy and my children's growth. I can ask for deletion at any time.</span></label>
+        <p class="err" id="err-dates" data-err="dates" data-partial="Please choose both the year and the month, or leave both empty." data-future="The birth month can't be later than this month. Please check again." hidden>If you enter a date, please tick this box, or clear the date if you'd rather not share it.</p>
       </div>
 
       <fieldset aria-describedby="err-needs">

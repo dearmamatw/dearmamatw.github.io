@@ -242,20 +242,15 @@
         <label class="field" data-cond="preparing" hidden>目前備孕到哪裡？
           <select name="prep_phase"><option value="">不回答</option><option value="starting">剛開始準備</option><option value="trying">已經嘗試一段時間</option></select>
         </label>
-        <label class="field" data-cond="pregnant" hidden>目前在第幾孕期？
-          <select name="trimester"><option value="">不回答</option><option value="t1">第一孕期（13 週以前）</option><option value="t2">第二孕期（14–27 週）</option><option value="t3">第三孕期（28 週以後）</option></select>
+        <label class="field" data-cond="pregnant" hidden>預產期（選填）
+          <input type="date" name="due_date" data-date-field>
         </label>
-        <label class="field" data-cond="postpartum" hidden>產後幾個月？
-          <select name="pp_months"><option value="">不回答</option><option value="0_3">0–3 個月</option><option value="4_6">4–6 個月</option><option value="7_11">7–11 個月</option></select>
-        </label>
-        <fieldset data-cond="parenting" hidden>
-          <legend>孩子的年齡（可複選）</legend>
-          <div class="checks">
-            <label><input type="checkbox" name="child_age" value="1_3">1–3 歲</label>
-            <label><input type="checkbox" name="child_age" value="3_6">3–6 歲</label>
-            <label><input type="checkbox" name="child_age" value="6_12">6–12 歲</label>
-            <label><input type="checkbox" name="child_age" value="12_plus">12 歲以上</label>
-          </div>
+        <fieldset data-cond="postpartum parenting" hidden class="kids">
+          <legend>孩子的出生年月（選填，只填年和月）</legend>
+          <div class="kid-row" data-kid="1"><select name="kid_year" aria-label="出生年" data-date-field><option value="">年</option></select><select name="kid_month" aria-label="出生月" data-date-field><option value="">月</option></select></div>
+          <div class="kid-row" data-kid="2" hidden><select name="kid_year" aria-label="第二個孩子出生年" data-date-field><option value="">年</option></select><select name="kid_month" aria-label="第二個孩子出生月" data-date-field><option value="">月</option></select></div>
+          <div class="kid-row" data-kid="3" hidden><select name="kid_year" aria-label="第三個孩子出生年" data-date-field><option value="">年</option></select><select name="kid_month" aria-label="第三個孩子出生月" data-date-field><option value="">月</option></select></div>
+          <button type="button" class="add-kid">＋ 再加一個孩子</button>
         </fieldset>
         <fieldset data-cond="supporter" hidden>
           <legend>有興趣提供哪些支持？（可複選）</legend>
@@ -265,7 +260,9 @@
             <label><input type="checkbox" name="support_offer" value="pro">專業合作</label>
           </div>
         </fieldset>
-        <p class="note">我們只會記錄粗略的區間和填寫日期，不會詢問病史或孩子的姓名、生日。</p>
+        <p class="note">我們不會詢問病史或孩子的姓名，也不收完整生日。預產期和出生年月會加密保存，Brevo 等寄信服務看不到。</p>
+        <label class="consent" id="dates-consent" hidden><input type="checkbox" name="dates_consent" aria-describedby="err-dates"><span>我同意 Dear Mama 加密保存我填寫的預產期或孩子出生年月，只用來讓信件內容配合我的孕期與孩子的成長。我可以隨時要求刪除。</span></label>
+        <p class="err" id="err-dates" data-err="dates" data-partial="出生年月請年和月都選，或兩個都清空。" data-future="出生年月不能晚於這個月，請再確認一次。" hidden>填了日期的話，請勾選同意；不想提供也可以把日期清空。</p>
       </div>
 
       <fieldset aria-describedby="err-needs">

@@ -126,17 +126,60 @@
     var picked = Array.prototype.map.call(form.querySelectorAll('input[name="stage"]:checked'), function (i) { return i.value; });
     var any = false;
     form.querySelectorAll("[data-cond]").forEach(function (box) {
-      var show = picked.indexOf(box.getAttribute("data-cond")) !== -1;
+      // data-cond 可以放多個階段，用空白分隔
+      var show = box.getAttribute("data-cond").split(" ").some(function (c) { return picked.indexOf(c) !== -1; });
       box.hidden = !show;
       if (show) any = true;
       if (!show) {
         box.querySelectorAll("input, select").forEach(function (f) {
           if (f.type === "checkbox" || f.type === "radio") f.checked = false; else f.value = "";
         });
+        box.querySelectorAll(".kid-row[data-kid]:not([data-kid='1'])").forEach(function (r) { r.hidden = true; });
+        var add = box.querySelector(".add-kid"); if (add) add.hidden = false;
       }
     });
     var wrap = document.getElementById("cond-wrap");
     if (wrap) wrap.hidden = !any;
+    // 有日期欄位出現時，才出現日期同意（預設不勾）
+    var dc = document.getElementById("dates-consent");
+    if (dc) {
+      var dateShown = !!form.querySelector("[data-cond]:not([hidden]) [data-date-field]");
+      dc.hidden = !dateShown;
+      if (!dateShown) { dc.querySelector("input").checked = false; setError("dates", false); }
+    }
+  }
+
+  // 孩子出生年月：年份選單（今年往前 18 年）、月份選單
+  var nowTPE = new Date(Date.now() + 8 * 3600000);
+  var thisYear = nowTPE.getUTCFullYear(), thisMonth = nowTPE.getUTCMonth() + 1;
+  var zhPage = document.documentElement.lang.indexOf("zh") === 0;
+  var EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  form.querySelectorAll('select[name="kid_year"]').forEach(function (sel) {
+    for (var y = thisYear; y >= thisYear - 17; y--) sel.add(new Option(zhPage ? y + " 年" : String(y), String(y)));
+  });
+  form.querySelectorAll('select[name="kid_month"]').forEach(function (sel) {
+    for (var m = 1; m <= 12; m++) sel.add(new Option(zhPage ? m + " 月" : EN_MONTHS[m - 1], (m < 10 ? "0" : "") + m));
+  });
+  var addKid = form.querySelector(".add-kid");
+  if (addKid) addKid.addEventListener("click", function () {
+    var next = form.querySelector(".kid-row[hidden]");
+    if (next) { next.hidden = false; var f = next.querySelector("select"); if (f) f.focus(); }
+    if (!form.querySelector(".kid-row[hidden]")) addKid.hidden = true;
+  });
+
+  // 讀出日期欄位：{ due: "YYYY-MM-DD"|"", kids: ["YYYY-MM"], partial: bool, future: bool }
+  function readDates() {
+    var out = { due: "", kids: [], partial: false, future: false };
+    var due = form.querySelector('[data-cond]:not([hidden]) input[name="due_date"]');
+    if (due && due.value) out.due = due.value;
+    form.querySelectorAll("[data-cond]:not([hidden]) .kid-row:not([hidden])").forEach(function (row) {
+      var y = row.querySelector('[name="kid_year"]').value, m = row.querySelector('[name="kid_month"]').value;
+      if (y && m) {
+        if (Number(y) * 12 + Number(m) > thisYear * 12 + thisMonth) out.future = true;
+        else if (out.kids.indexOf(y + "-" + m) === -1) out.kids.push(y + "-" + m);
+      } else if (y || m) out.partial = true;
+    });
+    return out;
   }
 
   function setError(name, show) {
@@ -156,6 +199,17 @@
     });
     var consent = form.querySelector('input[name="consent"]').checked;
     setError("consent", !consent); if (!consent) ok = false;
+    var dates = readDates(), dErr = document.getElementById("err-dates");
+    if (dErr) {
+      var dc = form.querySelector('input[name="dates_consent"]');
+      var msg = "";
+      if (dates.partial) msg = dErr.getAttribute("data-partial");
+      else if (dates.future) msg = dErr.getAttribute("data-future");
+      else if ((dates.due || dates.kids.length) && dc && !dc.checked) msg = dErr.getAttribute("data-consent") || dErr.textContent;
+      if (!dErr.getAttribute("data-consent")) dErr.setAttribute("data-consent", dErr.textContent);
+      if (msg) { dErr.textContent = msg; ok = false; }
+      setError("dates", !!msg);
+    }
     return ok;
   }
 
@@ -163,7 +217,8 @@
   function collect() {
     function all(n) { return Array.prototype.map.call(form.querySelectorAll('input[name="' + n + '"]:checked'), function (i) { return i.value; }); }
     var details = {};
-    form.querySelectorAll("[data-cond]:not([hidden]) select").forEach(function (s) { if (s.value) details[s.name] = s.value; });
+    var dates = readDates(), dc = form.querySelector('input[name="dates_consent"]');
+    form.querySelectorAll("[data-cond]:not([hidden]) select:not([data-date-field])").forEach(function (s) { if (s.value) details[s.name] = s.value; });
     form.querySelectorAll("[data-cond]:not([hidden]) input[type=checkbox]:checked").forEach(function (c) {
       (details[c.name] = details[c.name] || []).push(c.value);
     });
@@ -174,7 +229,10 @@
       roles: all("role"), stages: all("stage"), needs: all("needs"),
       stage_details: details,
       stage_details_date: new Date().toISOString().slice(0, 10),
-      consent_version: form.getAttribute("data-consent-version")
+      consent_version: form.getAttribute("data-consent-version"),
+      due_date: dates.due,
+      child_births: dates.kids,
+      dates_consent: !!(dc && dc.checked && (dates.due || dates.kids.length))
     };
   }
 
@@ -210,9 +268,6 @@
     p.display_name = p.display_name || "";
     p.consent = true;
     p.source = location.pathname + (location.hash || "#letter");
-    var due = form.querySelector('input[name="due_date"]');
-    var dueOk = form.querySelector('input[name="due_date_consent"]');
-    if (due && due.value && dueOk && dueOk.checked) { p.due_date = due.value; p.due_date_consent = true; }
     var ts = form.querySelector('[name="cf-turnstile-response"]');
     p.turnstile_token = ts ? ts.value : "";
     return p;

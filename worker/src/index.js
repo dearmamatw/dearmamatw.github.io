@@ -6,7 +6,7 @@
  * 原則：
  * - Brevo 金鑰只在這裡（Cloudflare secret），網站程式碼看不到。
  * - Brevo 只收粗分類（角色、階段、需求、語言、來源、同意版本）。
- * - 預產期與階段細節加密存在我們自己的 D1，email 只存雜湊。
+ * - 預產期、孩子出生年月（只有年月）與階段細節加密存在我們自己的 D1，email 只存雜湊。
  * - 退訂用 Brevo 每封信內建的退訂連結；Brevo 通知我們後，自己的資料也一併刪除。
  * - 沒按確認信的資料，PENDING_TTL_DAYS（7）天後自動刪除。
  */
@@ -108,6 +108,23 @@ function validDueDate(s) {
   return s;
 }
 
+// 孩子出生年月：最多 3 筆，格式 YYYY-MM，不晚於本月、不早於 18 年前（只收年月，不收日）
+function validChildBirths(list) {
+  if (list == null) return [];
+  if (!Array.isArray(list) || list.length > 3) return undefined;
+  const now = new Date(Date.now() + 8 * 3600000); // 台北時間
+  const cur = now.getUTCFullYear() * 12 + now.getUTCMonth() + 1;
+  const out = [];
+  for (const v of list) {
+    if (typeof v !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) return undefined;
+    const [y, m] = v.split("-").map(Number);
+    const n = y * 12 + m;
+    if (n > cur || n < cur - 18 * 12) return undefined;
+    if (!out.includes(v)) out.push(v);
+  }
+  return out.sort();
+}
+
 export function cleanInput(body) {
   const errors = [];
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -126,8 +143,11 @@ export function cleanInput(body) {
 
   const dueDate = validDueDate(body.due_date);
   if (dueDate === undefined) errors.push("due_date");
-  // 只有勾了預產期同意，才收預產期
-  if (dueDate && body.due_date_consent !== true) errors.push("due_date_consent");
+  const childBirths = validChildBirths(body.child_births);
+  if (childBirths === undefined) errors.push("child_births");
+  // 只有勾了日期同意，才收預產期與孩子出生年月（due_date_consent 為舊名稱）
+  const datesConsent = body.dates_consent === true || body.due_date_consent === true;
+  if ((dueDate || (childBirths && childBirths.length)) && !datesConsent) errors.push("dates_consent");
 
   const details = {};
   const raw = body.stage_details && typeof body.stage_details === "object" ? body.stage_details : {};
@@ -147,6 +167,7 @@ export function cleanInput(body) {
       source: typeof body.source === "string" ? body.source.replace(/[^\w\-\/.#]/g, "").slice(0, 80) : "",
       consentVersion,
       dueDate,
+      childBirths: childBirths || [],
       details
     }
   };
@@ -228,9 +249,9 @@ async function handleSubscribe(request, env, cors) {
 
   // 預產期／階段細節 → 只存在我們自己的 D1（加密）
   const emailHash = await hmac(env.HASH_KEY, "email:" + data.email);
-  const hasPrivate = data.dueDate || Object.keys(data.details).length;
+  const hasPrivate = data.dueDate || data.childBirths.length || Object.keys(data.details).length;
   if (hasPrivate) {
-    const payload = await encryptJSON(env, { due_date: data.dueDate, stage_details: data.details });
+    const payload = await encryptJSON(env, { due_date: data.dueDate, child_births: data.childBirths, stage_details: data.details });
     const now = new Date().toISOString();
     await env.DB.prepare(
       `INSERT INTO subscriber_private (email_hash, payload_enc, consent_version, status, created_at, updated_at)

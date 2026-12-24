@@ -177,3 +177,9 @@ footer nav a { padding: 8px 0; display: inline-block; }
 .letter-cta { display: inline-block; margin-top: 8px; font-weight: 700; font-size: .95rem; padding: 6px 0; }
 .res-cta { margin: 14px 0 0; }
 .res-cta a { font-weight: 700; }
+/* 孩子出生年月 */
+.kids { display: flex; flex-direction: column; gap: 8px; }
+.kid-row { display: flex; gap: 8px; }
+.kid-row select { flex: 1; min-height: 48px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 12px; font: inherit; background: #fff; color: var(--ink); }
+.add-kid { align-self: flex-start; background: none; border: 0; padding: 6px 0; font: inherit; font-weight: 700; color: var(--ink); text-decoration: underline; cursor: pointer; }
+.add-kid[hidden], .kid-row[hidden], .kids[hidden], #dates-consent[hidden] { display: none; }

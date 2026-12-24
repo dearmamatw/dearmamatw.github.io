@@ -67,7 +67,7 @@ const good = (over = {}) => Object.assign({
   email: "Mama@Example.com", display_name: "小美", language: "zh-Hant",
   roles: ["woman"], stages: ["pregnant"], needs: ["body", "support"],
   stage_details: { trimester: "t2" }, consent: true, consent_version: "v1",
-  due_date: inDays(100), due_date_consent: true, source: "home#letter", turnstile_token: "good"
+  due_date: inDays(100), dates_consent: true, source: "home#letter", turnstile_token: "good"
 }, over);
 
 function post(body, origin = "https://dearmama.tw", ip = "1.2.3.4") {
@@ -96,21 +96,41 @@ test("成功訂閱：Brevo 只收粗分類，預產期加密存在 D1", async ()
   const row = env.DB.raw.prepare("SELECT * FROM subscriber_private").get();
   assert.equal(row.email_hash, await hmac("hash-key", "email:mama@example.com"));
   assert.ok(!row.payload_enc.includes(inDays(100)), "D1 裡不能是明文");
-  assert.deepEqual(await decryptJSON(env, row.payload_enc), { due_date: inDays(100), stage_details: { trimester: "t2" } });
+  assert.deepEqual(await decryptJSON(env, row.payload_enc), { due_date: inDays(100), child_births: [], stage_details: { trimester: "t2" } });
   assert.equal(row.status, "pending");
   assert.equal(r.headers.get("access-control-allow-origin"), "https://dearmama.tw");
 });
 
 test("沒填預產期也沒有細節：D1 不存任何東西", async () => {
-  const r = await post(good({ due_date: "", due_date_consent: false, stage_details: {} }));
+  const r = await post(good({ due_date: "", dates_consent: false, stage_details: {} }));
   assert.equal(r.status, 200);
   assert.equal(env.DB.raw.prepare("SELECT count(*) c FROM subscriber_private").get().c, 0);
 });
 
 test("預產期沒勾同意就拒收", async () => {
-  const r = await post(good({ due_date_consent: false }));
+  const r = await post(good({ dates_consent: false }));
   assert.equal(r.status, 400);
-  assert.deepEqual((await r.json()).fields, ["due_date_consent"]);
+  assert.deepEqual((await r.json()).fields, ["dates_consent"]);
+});
+
+const ym = n => { const d = new Date(Date.now() + 8 * 3600000); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
+
+test("孩子出生年月：加密存 D1、Brevo 看不到、去重排序", async () => {
+  const r = await post(good({ due_date: "", stages: ["postpartum", "parenting"], stage_details: {}, child_births: [ym(-3), ym(-40), ym(-3)] }));
+  assert.equal(r.status, 200);
+  const sent = calls.find(c => c.url.includes("brevo")).init.body;
+  assert.ok(!sent.includes(ym(-3)) && !sent.includes("child"), "Brevo 不能收到出生年月");
+  const row = env.DB.raw.prepare("SELECT * FROM subscriber_private").get();
+  assert.deepEqual((await decryptJSON(env, row.payload_enc)).child_births, [ym(-40), ym(-3)].sort());
+});
+
+test("孩子出生年月：沒勾同意、未來月份、完整日期、超過 3 筆都拒收", async () => {
+  assert.deepEqual(cleanInput(good({ due_date: "", dates_consent: false, child_births: [ym(-2)] })).errors, ["dates_consent"]);
+  assert.deepEqual(cleanInput(good({ child_births: [ym(1)] })).errors, ["child_births"]);
+  assert.deepEqual(cleanInput(good({ child_births: ["2025-05-03"] })).errors, ["child_births"]);
+  assert.deepEqual(cleanInput(good({ child_births: [ym(-1), ym(-2), ym(-3), ym(-4)] })).errors, ["child_births"]);
+  assert.deepEqual(cleanInput(good({ child_births: [ym(-12 * 19)] })).errors, ["child_births"]);
+  assert.deepEqual(cleanInput(good({ due_date_consent: true, dates_consent: undefined })).errors, [], "舊欄位名稱仍可用");
 });
 
 test("驗證：email、必選、同意、預產期範圍", async () => {
