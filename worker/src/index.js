@@ -8,7 +8,7 @@
  * - Brevo 只收粗分類（角色、階段、需求、語言、來源、同意版本）。
  * - 預產期與階段細節加密存在我們自己的 D1，email 只存雜湊。
  * - 退訂用 Brevo 每封信內建的退訂連結；Brevo 通知我們後，自己的資料也一併刪除。
- * - 沒按確認信的資料，PENDING_TTL_DAYS 天後自動刪除。
+ * - 沒按確認信的資料，PENDING_TTL_DAYS（7）天後自動刪除。
  */
 
 export const CODES = {
@@ -270,7 +270,7 @@ async function handleWebhook(request, env, token) {
 }
 
 export async function cleanup(env) {
-  const days = Number(env.PENDING_TTL_DAYS || 30);
+  const days = Number(env.PENDING_TTL_DAYS || 7);
   const cutoff = new Date(Date.now() - days * 86400000).toISOString();
   await env.DB.prepare("DELETE FROM subscriber_private WHERE status = 'pending' AND created_at < ?1").bind(cutoff).run();
   const hourCut = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 13);

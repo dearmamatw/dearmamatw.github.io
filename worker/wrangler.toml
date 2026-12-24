@@ -17,7 +17,7 @@ REDIRECT_URL_ZH = "https://dearmama.tw/letter/thanks/"
 REDIRECT_URL_EN = "https://dearmama.tw/en/letter/thanks/"
 LANGUAGE_VALUES = '{"zh-Hant":1,"en":2}' # Brevo Category 欄位的選項編號，第一次實測時核對
 RATE_LIMIT_PER_HOUR = "5"
-PENDING_TTL_DAYS = "30"        # 沒按確認信的資料，30 天後自動刪除
+PENDING_TTL_DAYS = "7"         # 沒按確認信的資料，7 天後自動刪除
 
 [[d1_databases]]
 binding = "DB"
