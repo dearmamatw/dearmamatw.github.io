@@ -186,8 +186,64 @@
       return;
     }
     if (!SUBSCRIBE_ENDPOINT) return; // 尚未開放：不送出任何資料
-    // 串接完成後在此送出 collect() 的結果
+    send();
   });
+
+  // 送到中繼程式（Cloudflare Worker → Brevo 雙重確認信）。金鑰不在這裡。
+  var zh = document.documentElement.lang.indexOf("zh") === 0;
+  var MSG = zh ? {
+    sending: "送出中…",
+    done: "快完成了！請到信箱收一封確認信，按下確認後才會開始收到深夜來信。沒看到的話，記得看看垃圾信匣。",
+    turnstile: "請先完成上方的真人驗證，再送出一次。",
+    too_many: "送出次數有點多，請稍後再試。",
+    fail: "這次沒有送出成功，請稍後再試一次。"
+  } : {
+    sending: "Sending…",
+    done: "Almost there! Please check your inbox and confirm your email to start receiving Midnight Letters. Don't forget to check your spam folder.",
+    turnstile: "Please complete the verification above, then try again.",
+    too_many: "Too many attempts. Please try again later.",
+    fail: "Something went wrong. Please try again in a moment."
+  };
+
+  function payload() {
+    var p = collect();
+    p.display_name = p.display_name || "";
+    p.consent = true;
+    p.source = location.pathname + (location.hash || "#letter");
+    var due = form.querySelector('input[name="due_date"]');
+    var dueOk = form.querySelector('input[name="due_date_consent"]');
+    if (due && due.value && dueOk && dueOk.checked) { p.due_date = due.value; p.due_date_consent = true; }
+    var ts = form.querySelector('[name="cf-turnstile-response"]');
+    p.turnstile_token = ts ? ts.value : "";
+    return p;
+  }
+
+  function send() {
+    var btn = form.querySelector('button[type="submit"]');
+    var note = document.getElementById("pre-note");
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = MSG.sending;
+    fetch(SUBSCRIBE_ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload())
+    }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) {
+        if (j.ok) {
+          if (window.dmTrack) window.dmTrack("subscribe_complete");
+          form.querySelectorAll("fieldset, label, .err").forEach(function (el) { el.hidden = true; });
+          btn.hidden = true;
+          if (note) { note.textContent = MSG.done; note.setAttribute("role", "status"); }
+          return;
+        }
+        if (note) note.textContent = MSG[j.error] || MSG.fail;
+        if (window.turnstile) window.turnstile.reset();
+        btn.disabled = false; btn.textContent = label;
+      }, function () {
+        if (note) note.textContent = MSG.fail;
+        btn.disabled = false; btn.textContent = label;
+      });
+  }
 
   // 供測試使用
   window.DearMamaForm = { validate: validate, collect: collect, updateConditional: updateConditional };
