@@ -23,6 +23,13 @@
 
   /* ---------- 1. 需求標籤篩選 ---------- */
   var needBtns = document.querySelectorAll(".need");
+  // 有期限的資源：data-from／data-until 用台北日期（YYYY-MM-DD，含當天）。
+  // 期限外的項目直接移除，不參與篩選與計數。例：優惠到 2027-02-28，3/1 起自動換成一般書籍頁。
+  var todayTPE = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  document.querySelectorAll(".res-list li[data-from], .res-list li[data-until]").forEach(function (li) {
+    var from = li.getAttribute("data-from"), until = li.getAttribute("data-until");
+    if ((from && todayTPE < from) || (until && todayTPE > until)) li.parentNode.removeChild(li);
+  });
   var resItems = document.querySelectorAll(".res-list li");
   var resStatus = document.getElementById("res-status");
   var resEmpty = document.getElementById("res-empty");
