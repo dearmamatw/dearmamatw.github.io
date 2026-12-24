@@ -7,7 +7,7 @@
   "use strict";
 
   // 選好電子報／CRM 工具並完成個資與資安驗收後，才填入網址並啟用按鈕。
-  // 需求代碼（Me → We → Village）：body emotion growth｜partner parenting family｜support career finance；另有 other、exploring。
+  // 需求代碼（Me → We → Village）：body emotion growth｜partner parenting finance｜family support career；另有 other、exploring。
   // 舊代碼 sleep 已併入 body：舊資料保留原值並加上 body，不刪除。
   var SUBSCRIBE_ENDPOINT = "";
   // 填入網址後，訂閱開放：各站與資源結果的「深夜來信」出口一起出現，按鈕啟用
