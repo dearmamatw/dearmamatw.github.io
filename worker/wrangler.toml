@@ -1,0 +1,28 @@
+# Dear Mama 訂閱中繼程式（Cloudflare Worker）
+# 這個檔案沒有任何金鑰。金鑰一律用 `wrangler secret put` 存在 Cloudflare：
+#   BREVO_API_KEY     Brevo API 金鑰
+#   TURNSTILE_SECRET  Turnstile 防機器人密鑰
+#   DATA_KEY          AES-256 金鑰（base64，32 bytes），加密預產期
+#   HASH_KEY          HMAC 金鑰（任意長字串），雜湊 email 與 IP
+#   WEBHOOK_TOKEN     Brevo webhook 網址裡的暗號
+name = "dearmama-subscribe"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://dearmama.tw,https://www.dearmama.tw"
+BREVO_LIST_ID = "0"            # 待填：Brevo「深夜來信」名單 ID
+BREVO_DOI_TEMPLATE_ID = "0"    # 待填：Brevo 雙重確認信範本 ID
+REDIRECT_URL_ZH = "https://dearmama.tw/letter/thanks/"
+REDIRECT_URL_EN = "https://dearmama.tw/en/letter/thanks/"
+LANGUAGE_VALUES = '{"zh-Hant":1,"en":2}' # Brevo Category 欄位的選項編號，第一次實測時核對
+RATE_LIMIT_PER_HOUR = "5"
+PENDING_TTL_DAYS = "30"        # 沒按確認信的資料，30 天後自動刪除
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dearmama-subscribers"
+database_id = "TO_BE_FILLED"
+
+[triggers]
+crons = ["17 3 * * *"]         # 每天清理一次過期的未確認資料
