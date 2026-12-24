@@ -26,9 +26,16 @@
   // 有期限的資源：data-from／data-until 用台北日期（YYYY-MM-DD，含當天）。
   // 期限外的項目直接移除，不參與篩選與計數。例：優惠到 2027-02-28，3/1 起自動換成一般書籍頁。
   var todayTPE = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
-  document.querySelectorAll(".res-list li[data-from], .res-list li[data-until]").forEach(function (li) {
+  document.querySelectorAll(".res-list li[data-from], .res-list li[data-until], .event-list [data-from], .event-list [data-until]").forEach(function (li) {
     var from = li.getAttribute("data-from"), until = li.getAttribute("data-until");
     if ((from && todayTPE < from) || (until && todayTPE > until)) li.parentNode.removeChild(li);
+  });
+  // 近期活動：還有活動就藏起空狀態；全部下架就只留空狀態
+  document.querySelectorAll(".events").forEach(function (box) {
+    var list = box.querySelector(".event-list"), empty = box.querySelector(".empty");
+    var has = list && list.children.length > 0;
+    if (list) list.hidden = !has;
+    if (empty) empty.hidden = has;
   });
   var resItems = document.querySelectorAll(".res-list li");
   var resStatus = document.getElementById("res-status");

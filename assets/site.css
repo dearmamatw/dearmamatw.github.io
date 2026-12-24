@@ -177,3 +177,12 @@ footer nav a { padding: 8px 0; display: inline-block; }
 .letter-cta { display: inline-block; margin-top: 8px; font-weight: 700; font-size: .95rem; padding: 6px 0; }
 .res-cta { margin: 14px 0 0; }
 .res-cta a { font-weight: 700; }
+/* 近期活動 */
+.event-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.event-card { background: var(--panel); color: var(--ink); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.event-card .tag { font-size: .85rem; font-weight: 700; color: var(--gold-text); }
+.event-card h3 { margin: 0; font-size: 1.15rem; }
+.event-dates { list-style: none; margin: 0; padding: 0; font-size: .95rem; display: flex; flex-direction: column; gap: 4px; }
+.event-perk { margin: 0; font-size: .95rem; }
+.event-link { align-self: flex-start; font-weight: 700; color: var(--ink); }
+.event-list[hidden], .events .empty[hidden] { display: none; }
