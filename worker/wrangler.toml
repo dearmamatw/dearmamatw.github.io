@@ -11,8 +11,8 @@ compatibility_date = "2026-12-01"
 
 [vars]
 ALLOWED_ORIGINS = "https://dearmama.tw,https://www.dearmama.tw"
-BREVO_LIST_ID = "0"            # 待填：Brevo「深夜來信」名單 ID
-BREVO_DOI_TEMPLATE_ID = "0"    # 待填：Brevo 雙重確認信範本 ID
+BREVO_LIST_ID = "3"            # Brevo「深夜來信」名單 ID
+BREVO_DOI_TEMPLATE_ID = "1"    # Brevo 雙重確認信範本「DOI 確認信｜深夜來信」
 REDIRECT_URL_ZH = "https://dearmama.tw/letter/thanks/"
 REDIRECT_URL_EN = "https://dearmama.tw/en/letter/thanks/"
 LANGUAGE_VALUES = '{"zh-Hant":1,"en":2}' # Brevo Category 欄位的選項編號，第一次實測時核對
