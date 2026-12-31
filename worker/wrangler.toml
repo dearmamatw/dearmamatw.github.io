@@ -22,7 +22,7 @@ PENDING_TTL_DAYS = "7"         # 沒按確認信的資料，7 天後自動刪除
 [[d1_databases]]
 binding = "DB"
 database_name = "dearmama-subscribers"
-database_id = "TO_BE_FILLED"
+database_id = "3af979c1-3265-4ecb-ac90-293e843ca2a2"
 
 [triggers]
 crons = ["17 3 * * *"]         # 每天清理一次過期的未確認資料
