@@ -25,4 +25,4 @@ database_name = "dearmama-subscribers"
 database_id = "3af979c1-3265-4ecb-ac90-293e843ca2a2"
 
 [triggers]
-crons = ["17 3 * * *"]         # 每天清理一次過期的未確認資料
+crons = ["17 * * * *"]         # 每小時：清理過期的未確認資料＋與 Brevo 名單對帳（退訂者資料刪除）

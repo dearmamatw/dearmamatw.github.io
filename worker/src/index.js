@@ -298,6 +298,40 @@ export async function cleanup(env) {
   await env.DB.prepare("DELETE FROM rate_limit WHERE hour < ?1").bind(hourCut).run();
 }
 
+// ---------- 每日對帳：Brevo 名單裡已經不在的人，資料一起刪 ----------
+// 從自動化寄出的信（例如歡迎信）退訂時，Brevo 不會送 webhook，
+// 所以每天比對一次：已確認的資料，若對應的人已不在名單、已退訂或被封鎖，就刪除。
+
+export async function reconcile(env) {
+  if (!env.DB || !env.BREVO_API_KEY || !env.HASH_KEY) return { skipped: true };
+  const list = Number(env.BREVO_LIST_ID);
+  const active = new Set();
+  const PAGE = 500;
+  for (let offset = 0; offset <= 200000; offset += PAGE) {
+    const r = await fetch(`https://api.brevo.com/v3/contacts/lists/${list}/contacts?limit=${PAGE}&offset=${offset}`, {
+      headers: { "api-key": env.BREVO_API_KEY, "accept": "application/json" }
+    });
+    if (!r.ok) return { skipped: true, status: r.status }; // 查不到就什麼都不刪
+    const j = await r.json().catch(() => null);
+    if (!j || !Array.isArray(j.contacts)) return { skipped: true };
+    for (const c of j.contacts) {
+      if (!c || typeof c.email !== "string" || c.emailBlacklisted) continue;
+      if (Array.isArray(c.listUnsubscribed) && c.listUnsubscribed.map(Number).includes(list)) continue;
+      active.add(await hmac(env.HASH_KEY, "email:" + c.email.trim().toLowerCase()));
+    }
+    if (j.contacts.length < PAGE) break;
+  }
+  const res = await env.DB.prepare("SELECT email_hash FROM subscriber_private WHERE status = 'confirmed'").all();
+  let removed = 0;
+  for (const row of (res && res.results) || []) {
+    if (!active.has(row.email_hash)) {
+      await env.DB.prepare("DELETE FROM subscriber_private WHERE email_hash = ?1").bind(row.email_hash).run();
+      removed++;
+    }
+  }
+  return { removed };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -315,5 +349,6 @@ export default {
   },
   async scheduled(_event, env) {
     await cleanup(env);
+    await reconcile(env);
   }
 };

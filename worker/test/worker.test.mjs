@@ -3,7 +3,7 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import worker, { cleanInput, encryptJSON, decryptJSON, hmac, cleanup, brevoAttributes } from "../src/index.js";
+import worker, { cleanInput, encryptJSON, decryptJSON, hmac, cleanup, reconcile, brevoAttributes } from "../src/index.js";
 
 function fakeD1() {
   const db = new DatabaseSync(":memory:");
@@ -13,6 +13,7 @@ function fakeD1() {
     prepare(sql) {
       const conv = sql.replace(/\?(\d+)/g, "?$1");
       return {
+        all: async () => ({ results: db.prepare(conv).all() }),
         bind(...args) {
           const st = db.prepare(conv);
           return {
@@ -222,4 +223,35 @@ test("英文訂閱者導向英文感謝頁、語言編號 2", async () => {
   const sent = JSON.parse(calls.find(c => c.url.includes("brevo")).init.body);
   assert.equal(sent.redirectionUrl, "https://dearmama.tw/en/letter/thanks/");
   assert.equal(brevoAttributes(env, cleanInput(good({ language: "en" })).data).LANGUAGE, 2);
+});
+
+test("每日對帳：已退訂、封鎖或不在名單的人，已確認資料刪除；仍訂閱的保留", async () => {
+  const p = await encryptJSON(env, { due_date: null });
+  const now = new Date().toISOString();
+  for (const [e, st] of [["keep@example.com", "confirmed"], ["unsub@example.com", "confirmed"], ["black@example.com", "confirmed"], ["gone@example.com", "confirmed"], ["new@example.com", "pending"]]) {
+    env.DB.raw.prepare("INSERT INTO subscriber_private VALUES (?, ?, 'v1', ?, ?, ?)").run(await hmac(env.HASH_KEY, "email:" + e), p, st, now, now);
+  }
+  globalThis.fetch = async (url) => {
+    calls.push({ url: String(url) });
+    return new Response(JSON.stringify({ contacts: [
+      { email: "Keep@example.com", emailBlacklisted: false, listUnsubscribed: [] },
+      { email: "unsub@example.com", emailBlacklisted: false, listUnsubscribed: [7] },
+      { email: "black@example.com", emailBlacklisted: true }
+    ] }));
+  };
+  const r = await reconcile(env);
+  assert.equal(r.removed, 3);
+  const left = env.DB.raw.prepare("SELECT status FROM subscriber_private ORDER BY status").all().map(x => x.status);
+  assert.deepEqual(left, ["confirmed", "pending"]);
+  assert.ok(calls[0].url.includes("/contacts/lists/7/contacts"));
+});
+
+test("每日對帳：Brevo 查詢失敗時一筆都不刪", async () => {
+  const p = await encryptJSON(env, { due_date: null });
+  const now = new Date().toISOString();
+  env.DB.raw.prepare("INSERT INTO subscriber_private VALUES ('x', ?, 'v1', 'confirmed', ?, ?)").run(p, now, now);
+  globalThis.fetch = async () => new Response("err", { status: 500 });
+  const r = await reconcile(env);
+  assert.equal(r.skipped, true);
+  assert.equal(env.DB.raw.prepare("SELECT count(*) c FROM subscriber_private").get().c, 1);
 });
