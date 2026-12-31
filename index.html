@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20270101b">
+<link rel="stylesheet" href="/assets/site.css?v=20270101s">
 </head>
 <body>
 <a class="skip" href="#journey">跳到主要內容</a>
@@ -315,6 +315,7 @@
       <p class="err" id="err-consent" data-err="consent" hidden>請閱讀並勾選同意，才能訂閱。</p>
 
       <!-- 正式開放後：按鈕改為「訂閱深夜來信」、拿掉 disabled，小字改為「你可以隨時修改訂閱偏好或取消訂閱。」 -->
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAHLP66N70o4LvuZU" data-language="zh-tw" data-size="flexible"></div>
       <button type="submit" class="btn btn-dark" disabled data-open-label="訂閱深夜來信">即將開放訂閱</button>
       <p class="note" id="pre-note" data-open-note="你可以隨時修改訂閱偏好或取消訂閱。">我們正在準備深夜來信，在這之前，歡迎先到<a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">粉絲專頁</a>和我們相遇。</p>
     </form>
@@ -421,6 +422,7 @@
   </footer>
 </div>
 
-<script src="/assets/site.js?v=20270101b"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="/assets/site.js?v=20270101s"></script>
 </body>
 </html>

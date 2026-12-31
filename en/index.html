@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20270101b">
+<link rel="stylesheet" href="/assets/site.css?v=20270101s">
 </head>
 <body>
 <a class="skip" href="#journey">Skip to main content</a>
@@ -282,6 +282,7 @@
       <p class="err" id="err-consent" data-err="consent" hidden>Please read and tick the consent box to subscribe.</p>
 
       <!-- After launch: button "Subscribe to Midnight Letters", remove disabled, note "You can update your preferences or unsubscribe at any time." -->
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAHLP66N70o4LvuZU" data-language="en" data-size="flexible"></div>
       <button type="submit" class="btn btn-dark" disabled data-open-label="Subscribe to Midnight Letters">Subscriptions Coming Soon</button>
       <p class="note" id="pre-note" data-open-note="You can update your preferences or unsubscribe at any time.">Our Midnight Letters are on their way. In the meantime, come say hello on <a href="https://www.facebook.com/dearmama.tw" target="_blank" rel="noopener noreferrer">Facebook</a>.</p>
     </form>
@@ -373,6 +374,7 @@
   </footer>
 </div>
 
-<script src="/assets/site.js?v=20270101b"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="/assets/site.js?v=20270101s"></script>
 </body>
 </html>
