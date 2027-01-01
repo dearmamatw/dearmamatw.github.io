@@ -3,7 +3,7 @@
 
 CREATE TABLE IF NOT EXISTS subscriber_private (
   email_hash      TEXT PRIMARY KEY,          -- HMAC-SHA256(小寫 email)
-  payload_enc     TEXT NOT NULL,             -- AES-GCM 加密的 JSON：{ due_date, stage_details }
+  payload_enc     TEXT NOT NULL,             -- AES-GCM 加密的 JSON：{ due_date | due_month, child_births, stage_details }
   consent_version TEXT NOT NULL,
   status          TEXT NOT NULL DEFAULT 'pending', -- pending（等確認信）/ confirmed
   created_at      TEXT NOT NULL,

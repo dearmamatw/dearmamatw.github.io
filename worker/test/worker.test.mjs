@@ -255,3 +255,21 @@ test("每日對帳：Brevo 查詢失敗時一筆都不刪", async () => {
   assert.equal(r.skipped, true);
   assert.equal(env.DB.raw.prepare("SELECT count(*) c FROM subscriber_private").get().c, 1);
 });
+
+test("預產期過後 3 個月只留預產年月", async () => {
+  const mod = await import("../src/index.js");
+  const old = "2020-05-10";
+  const enc1 = await mod.encryptJSON(env, { due_date: old, child_births: [], stage_details: {} });
+  const future = new Date(Date.now() + 100 * 86400000).toISOString().slice(0, 10);
+  const enc2 = await mod.encryptJSON(env, { due_date: future, child_births: [], stage_details: {} });
+  const now = new Date().toISOString();
+  env.DB.raw.prepare("INSERT INTO subscriber_private (email_hash, payload_enc, consent_version, status, created_at, updated_at) VALUES (?, ?, 'v', 'confirmed', ?, ?)").run("a", enc1, now, now);
+  env.DB.raw.prepare("INSERT INTO subscriber_private (email_hash, payload_enc, consent_version, status, created_at, updated_at) VALUES (?, ?, 'v', 'confirmed', ?, ?)").run("b", enc2, now, now);
+  const r = await mod.trimDueDates(env);
+  assert.equal(r.trimmed, 1);
+  const a = await mod.decryptJSON(env, env.DB.raw.prepare("SELECT payload_enc FROM subscriber_private WHERE email_hash='a'").get().payload_enc);
+  assert.equal(a.due_date, undefined);
+  assert.equal(a.due_month, "2020-05");
+  const b = await mod.decryptJSON(env, env.DB.raw.prepare("SELECT payload_enc FROM subscriber_private WHERE email_hash='b'").get().payload_enc);
+  assert.equal(b.due_date, future);
+});

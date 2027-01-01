@@ -332,6 +332,33 @@ export async function reconcile(env) {
   return { removed };
 }
 
+// ---------- 預產期縮減：預產期過後 N 個月（預設 3），只留「預產年月」 ----------
+// 完整日期刪掉，留下的年月用來算寶寶月齡（早產兒也照預產期算矯正年齡）。
+export async function trimDueDates(env) {
+  if (!env.DB || !env.DATA_KEY) return { skipped: true };
+  const keep = Number(env.DUE_DATE_KEEP_MONTHS || 3);
+  const now = new Date(Date.now() + 8 * 3600000); // 台北時間
+  const today = now.toISOString().slice(0, 10);
+  const res = await env.DB.prepare("SELECT email_hash, payload_enc FROM subscriber_private WHERE payload_enc IS NOT NULL").all();
+  let trimmed = 0;
+  for (const row of (res && res.results) || []) {
+    let data;
+    try { data = await decryptJSON(env, row.payload_enc); } catch { continue; }
+    if (!data || typeof data.due_date !== "string") continue;
+    const d = new Date(data.due_date + "T00:00:00Z");
+    if (isNaN(d)) continue;
+    d.setUTCMonth(d.getUTCMonth() + keep);
+    if (d.toISOString().slice(0, 10) > today) continue;
+    const next = { ...data, due_month: data.due_date.slice(0, 7) };
+    delete next.due_date;
+    const enc = await encryptJSON(env, next);
+    await env.DB.prepare("UPDATE subscriber_private SET payload_enc = ?2, updated_at = ?3 WHERE email_hash = ?1")
+      .bind(row.email_hash, enc, new Date().toISOString()).run();
+    trimmed++;
+  }
+  return { trimmed };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -350,5 +377,6 @@ export default {
   async scheduled(_event, env) {
     await cleanup(env);
     await reconcile(env);
+    await trimDueDates(env);
   }
 };
