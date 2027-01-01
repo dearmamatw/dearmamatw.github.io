@@ -95,6 +95,10 @@ h2 { margin: 0 0 12px; font-weight: 900; font-size: clamp(1.7rem, 3.6vw, 2.5rem)
 .res-list a { display: block; height: 100%; background: var(--panel); border-radius: 14px; padding: 16px 18px; text-decoration: none; font-weight: 700; }
 .res-list a:hover { text-decoration: underline; }
 .res-list small { display: block; font-weight: 400; font-size: .88rem; color: var(--ink-soft); margin-top: 4px; }
+.res-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.res-tag { font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #f3e3b8; color: var(--ink); }
+.res-region { background: var(--ink); color: #fff; }
+.res-region::before { content: "📍 "; }
 .res-empty { background: var(--panel); border-radius: 14px; padding: 18px 20px; max-width: 640px; }
 .res-empty p { margin: 0 0 8px; }
 .res-empty a { font-weight: 700; }
