@@ -105,6 +105,7 @@ h2 { margin: 0 0 12px; font-weight: 900; font-size: clamp(1.7rem, 3.6vw, 2.5rem)
 .tw-pin text { font-size: 13px; font-weight: 700; fill: var(--ink); }
 .tw-pin.dim { opacity: .25; }
 .tw-map figcaption { font-size: .78rem; margin-top: 6px; line-height: 1.6; }
+.tw-legend { display: block; }
 .tw-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); vertical-align: -1px; }
 @media (max-width: 720px) { .res-partner-wrap { grid-template-columns: 1fr; } .tw-map { max-width: 240px; } }
 .res-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
