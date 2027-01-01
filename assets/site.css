@@ -95,6 +95,18 @@ h2 { margin: 0 0 12px; font-weight: 900; font-size: clamp(1.7rem, 3.6vw, 2.5rem)
 .res-list a { display: block; height: 100%; background: var(--panel); border-radius: 14px; padding: 16px 18px; text-decoration: none; font-weight: 700; }
 .res-list a:hover { text-decoration: underline; }
 .res-list small { display: block; font-weight: 400; font-size: .88rem; color: var(--ink-soft); margin-top: 4px; }
+.res-group-title { margin: 22px 0 10px; font-size: 1.05rem; }
+.res-group-title[data-group="partner"] { margin-top: 30px; }
+.res-partner-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
+.tw-map { margin: 0; background: var(--panel); border-radius: 14px; padding: 12px; }
+.tw-map svg { display: block; width: 100%; height: auto; }
+.tw-land { fill: #f3e3b8; stroke: var(--ink); stroke-width: 1; }
+.tw-pin circle { fill: var(--ink); stroke: #fff; stroke-width: 2; }
+.tw-pin text { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.tw-pin.dim { opacity: .25; }
+.tw-map figcaption { font-size: .78rem; margin-top: 6px; line-height: 1.6; }
+.tw-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); vertical-align: -1px; }
+@media (max-width: 720px) { .res-partner-wrap { grid-template-columns: 1fr; } .tw-map { max-width: 240px; } }
 .res-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .res-tag { font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #f3e3b8; color: var(--ink); }
 .res-region { background: var(--ink); color: #fff; }

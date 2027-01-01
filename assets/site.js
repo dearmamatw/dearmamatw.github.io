@@ -40,7 +40,6 @@
   var resItems = document.querySelectorAll(".res-list li");
   var resStatus = document.getElementById("res-status");
   var resEmpty = document.getElementById("res-empty");
-  var resList = document.querySelector(".res-list");
   var resBox = document.querySelector(".resources");
 
   function applyFilter(code, label) {
@@ -57,7 +56,18 @@
         : resBox.getAttribute("data-label-all");
     }
     if (resEmpty) resEmpty.hidden = shown !== 0;
-    if (resList) resList.hidden = shown === 0;
+    // 兩區（我們的內容／夥伴資源）各自沒有結果時，連標題一起藏起來；地圖上不相關的據點變淡
+    document.querySelectorAll(".res-group-title").forEach(function (h) {
+      var g = h.getAttribute("data-group");
+      var box = document.querySelector('[data-group="' + g + '"]:not(h3)');
+      var any = box && box.querySelector(".res-list li:not([hidden])");
+      h.hidden = !any; if (box) box.hidden = !any;
+    });
+    document.querySelectorAll(".tw-pin").forEach(function (pin) {
+      var place = pin.getAttribute("data-place");
+      var on = document.querySelector('.res-list li[data-place="' + place + '"]:not([hidden])');
+      pin.classList.toggle("dim", !on);
+    });
     if (resEmpty && code) {
       var link = resEmpty.querySelector("a");
       if (link) link.setAttribute("data-prefill-need", code);
