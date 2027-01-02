@@ -221,6 +221,25 @@ async function sendDoubleOptIn(env, d) {
   return { ok: false, status: r.status, code: j.code };
 }
 
+// 有人按下確認信後，寄一封通知到節目信箱。信裡不放 Email、預產期或任何個人資料。
+export async function notifyNewSubscriber(env) {
+  const to = env.NOTIFY_EMAIL === undefined ? "dearmama.tw@gmail.com" : env.NOTIFY_EMAIL;
+  if (!to || !env.BREVO_API_KEY) return { skipped: true };
+  const when = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 16).replace("T", " ");
+  const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", "accept": "application/json" },
+    body: JSON.stringify({
+      sender: { name: "深夜來信通知", email: env.NOTIFY_SENDER || "letter@dearmama.tw" },
+      to: [{ email: to }],
+      subject: "【新訂閱】深夜來信多了一位新朋友",
+      textContent: "有一位新朋友剛剛按下確認信，開始收深夜來信了（" + when + " 台北時間）。\n\n為了保護訂閱者，這封通知不附任何個人資料。想看名單請到 Brevo 後台的「深夜來信」名單。",
+      tags: ["notify"]
+    })
+  }).catch(() => null);
+  return { ok: !!(r && r.ok) };
+}
+
 /* ---------- 限流 ---------- */
 
 async function overLimit(env, ip) {
@@ -282,8 +301,9 @@ async function handleWebhook(request, env, token) {
     } else if (e.event === "list_addition") {
       const lists = Array.isArray(e.list_id) ? e.list_id.map(Number) : [];
       if (lists.includes(Number(env.BREVO_LIST_ID))) {
-        await env.DB.prepare("UPDATE subscriber_private SET status = 'confirmed', updated_at = ?2 WHERE email_hash = ?1")
+        const up = await env.DB.prepare("UPDATE subscriber_private SET status = 'confirmed', updated_at = ?2 WHERE email_hash = ?1 AND status != 'confirmed'")
           .bind(emailHash, new Date().toISOString()).run();
+        if (up && up.meta && up.meta.changes > 0) await notifyNewSubscriber(env);
       }
     }
   }

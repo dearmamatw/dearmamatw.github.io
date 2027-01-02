@@ -17,7 +17,7 @@ function fakeD1() {
         bind(...args) {
           const st = db.prepare(conv);
           return {
-            run: async () => st.run(...args),
+            run: async () => { const r = st.run(...args); return { meta: { changes: Number(r.changes) } }; },
             first: async () => st.get(...args) ?? null
           };
         }
@@ -185,6 +185,21 @@ test("確認信按下後（list_addition）標記 confirmed", async () => {
   await post(good());
   await hook({ event: "list_addition", email: "mama@example.com", list_id: [7] });
   assert.equal(env.DB.raw.prepare("SELECT status FROM subscriber_private").get().status, "confirmed");
+});
+
+test("確認訂閱後寄一封不含個資的通知到節目信箱，只寄一次", async () => {
+  env.NOTIFY_EMAIL = "show@example.com";
+  await post(good());
+  calls = [];
+  await hook({ event: "list_addition", email: "mama@example.com", list_id: [7] });
+  await hook({ event: "list_addition", email: "mama@example.com", list_id: [7] });
+  const n = calls.filter(c => c.url.includes("/smtp/email"));
+  assert.equal(n.length, 1);
+  const b = JSON.parse(n[0].init.body);
+  assert.equal(b.to[0].email, "show@example.com");
+  assert.ok(b.subject.startsWith("【新訂閱】"));
+  assert.ok(!n[0].init.body.includes("mama@example.com"));
+  env.NOTIFY_EMAIL = "";
 });
 
 test("退訂：Brevo 通知後，預產期資料一起刪除", async () => {
